@@ -12,9 +12,9 @@ function Navbar() {
             </NavLink>
 
             <div className="site-navbar__categories">
-                <NavLink to="/products">Men</NavLink>
-                <NavLink to="/products">Women</NavLink>
-                <NavLink to="/products">Kids</NavLink>
+                <NavLink to="/products?category=2">Men</NavLink>
+                <NavLink to="/products?category=4">Women</NavLink>
+                <NavLink to="/products?category=3">Kids</NavLink>
             </div>
 
             <form className="site-navbar__search" role="search" onSubmit={(event) => event.preventDefault()}>
