@@ -1,38 +1,28 @@
 import { Link } from "react-router-dom";
 
-const categories = [
-    { id: 1, name: "Men", slug: "men", image: "/images/men.png" },
-    { id: 2, name: "Women", slug: "women", image: "/images/women.png" },
-    { id: 3, name: "Kids", slug: "kids", image: "/images/kids.png" }
-];
-
 function CategorySection() {
+    const categories = [
+        { id: 2, name: "Men", image: "/images/men.png" },
+        { id: 4, name: "Women", image: "/images/women.png" },
+        { id: 3, name: "Kids", image: "/images/kids.png" }
+    ];
+
     return (
         <section className="category-section">
-            <div className="category-section__heading">
-                <span>THE VASTHRAA EDIT</span>
-                <h2>Find your fit</h2>
-                <p>Distinctive styles for every generation.</p>
-            </div>
+            <h2>Shop by Category</h2>
 
             <div className="category-grid">
-                {categories.map(category => (
+                {categories.map((category) => (
                     <Link
                         key={category.id}
-                        to={`/products?category=${category.slug}`}
+                        to={`/products?category=${category.id}`}
                         className="category-card"
                     >
                         <img
                             src={category.image}
-                            alt={`${category.name} fashion collection`}
+                            alt={category.name}
                         />
-                        <div className="category-card__content">
-                            <span>EXPLORE COLLECTION</span>
-                            <h3>{category.name}</h3>
-                            <span className="category-card__action">
-                                Discover <span aria-hidden="true">&rarr;</span>
-                            </span>
-                        </div>
+                        <h3>{category.name}</h3>
                     </Link>
                 ))}
             </div>
