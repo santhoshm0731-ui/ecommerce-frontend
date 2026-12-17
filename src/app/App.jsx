@@ -5,6 +5,7 @@ import LoginPage from "../features/auth/pages/LoginPage";
 import ProductListPage from "../features/products/pages/ProductListPage";
 import WishlistPage from "../features/wishlist/pages/WishlistPage";
 import HomePage from "../features/home/pages/HomePage";
+import ProductDetailPage from "../features/products/pages/ProductDetailPage";
 
 function App(){
    return (
@@ -17,6 +18,10 @@ function App(){
                 <Route path="/login" element={<LoginPage />} />
                 <Route path="/wishlist" element={<WishlistPage />} />
                 <Route path="/cart" element={<CartPage />} />
+                <Route
+    path="/products/:id"
+    element={<ProductDetailPage />}
+/>
             </Routes>
         </BrowserRouter>
     );
