@@ -25,7 +25,7 @@ function FeaturedProducts() {
             ];
 
             setProducts(featured);
-        } catch (err) {
+        } catch {
             setError("Unable to load products");
         } finally {
             setLoading(false);
@@ -36,10 +36,16 @@ function FeaturedProducts() {
 }, []);
 
     return (
-        <section className="featured-section">
-            <div className="section-header">
-                <h2>Trending Products</h2>
-                <Link to="/products">View All</Link>
+        <section className="home-featured">
+            <div className="home-section-heading home-section-heading--featured">
+                <div>
+                    <span className="home-eyebrow">A FEW GOOD FINDS</span>
+                    <h2>In the rotation.</h2>
+                </div>
+                <Link to="/products" className="home-text-link">
+                    Shop all styles
+                    <span aria-hidden="true">→</span>
+                </Link>
             </div>
 
             {loading ? (
@@ -49,7 +55,7 @@ function FeaturedProducts() {
             ) : products.length === 0 ? (
                 <p>No products available.</p>
             ) : (
-                <div className="featured-grid">
+                <div className="home-featured-grid">
                     {products.map(product => (
                         <ProductCard
                             key={product.id}
