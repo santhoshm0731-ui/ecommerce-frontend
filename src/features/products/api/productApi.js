@@ -1,14 +1,22 @@
 import api from "../../../shared/api/axiosClient";
 
-export async function getProducts(page = 1, category = null) {
-    const params = { page };
-
-    if (category !== null && category !== "") {
-        params.category = category;
-    }
-
+export async function getProducts(
+    page = 1,
+    category = null,
+    search = null,
+    subcategory = null,
+    subcategory_name = null,
+    filters = {}
+) {
     const response = await api.get("/api/products/", {
-        params
+        params: {
+            page,
+            category,
+            search,
+            subcategory,
+            subcategory_name,
+            ... filters
+        }
     });
 
     return response.data;

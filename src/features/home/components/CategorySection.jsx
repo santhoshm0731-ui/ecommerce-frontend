@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { ArrowUpRight } from "lucide-react";
 
 function CategorySection() {
     const categories = [
@@ -8,21 +9,40 @@ function CategorySection() {
     ];
 
     return (
-        <section className="category-section">
-            <h2>Shop by Category</h2>
+        <section className="home-categories" id="home-categories">
+            <div className="home-section-heading">
+                <div>
+                    <span className="home-eyebrow">
+                        MADE FOR YOUR EVERYDAY
+                    </span>
+                    <h2>Find your kind of style.</h2>
+                </div>
+                <p>
+                    Good outfits start with pieces that feel like you.
+                    Explore the collections.
+                </p>
+            </div>
 
-            <div className="category-grid">
+            <div className="home-category-grid">
                 {categories.map((category) => (
                     <Link
                         key={category.id}
                         to={`/products?category=${category.id}`}
-                        className="category-card"
+                        className="home-category-card"
                     >
-                        <img
-                            src={category.image}
-                            alt={category.name}
-                        />
-                        <h3>{category.name}</h3>
+                        <div className="home-category-card__image">
+                            <img src={category.image} alt="" loading="lazy" />
+                            <span className="home-category-card__tag">
+                                DISCOVER
+                            </span>
+                        </div>
+                        <div className="home-category-card__footer">
+                            <div>
+                                <span>THE COLLECTION</span>
+                                <h3>{category.name}</h3>
+                            </div>
+                            <ArrowUpRight size={21} aria-hidden="true" />
+                        </div>
                     </Link>
                 ))}
             </div>
