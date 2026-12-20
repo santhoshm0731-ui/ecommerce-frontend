@@ -2,6 +2,7 @@ import { NavLink, useSearchParams } from "react-router-dom";
 import { User, Heart, ShoppingBag, Search } from "lucide-react";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { useAuth } from "../features/auth/hooks/useAuth";
 import title from "../assets/title.png";
 import "../styles/Navbar.css";
 
@@ -15,6 +16,7 @@ function Navbar() {
         && !searchParams.has("search")
         && !searchParams.has("subcategory")
         && !searchParams.has("subcategory_name");
+    const { user, isAuthenticated, loading, logout } = useAuth();
 
     function handleSearch(e) {
         e.preventDefault();
@@ -23,6 +25,14 @@ function Navbar() {
             navigate(`/products?search=${encodeURIComponent(search.trim())}`);
         }
     }
+    async function handleLogout() {
+    try {
+        await logout();
+        navigate("/login", { replace: true });
+    } catch (error) {
+        alert("Unable to logout. Please try again.");
+    }
+}
     return (
         <nav className="site-navbar" aria-label="Main navigation">
             <div className="site-navbar__inner">
@@ -72,7 +82,27 @@ function Navbar() {
                 </form>
 
                 <div className="site-navbar__actions">
-                    <NavLink to="/login" aria-label="Account"><User size={19} aria-hidden="true" /></NavLink>
+                    {!loading && (
+    <div className="account-menu">
+        <NavLink to={isAuthenticated ? "/account" : "/login"}>
+            <User size={22} />
+        </NavLink>
+
+        {isAuthenticated && (
+            <div className="account-dropdown">
+                <p>Hello, {user.name}</p>
+
+                <NavLink to="/account">
+                    My Account
+                </NavLink>
+
+                <button onClick={handleLogout}>
+                    Logout
+                </button>
+            </div>
+        )}
+    </div>
+)}
                     <NavLink to="/wishlist" aria-label="Wishlist"><Heart size={19} aria-hidden="true" /></NavLink>
                     <NavLink to="/cart" aria-label="Shopping cart"><ShoppingBag size={19} aria-hidden="true" /></NavLink>
                 </div>

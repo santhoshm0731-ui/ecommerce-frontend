@@ -1,7 +1,8 @@
 import { useState, useEffect } from "react";
 import { useParams, Link } from "react-router-dom";
 import { Heart, ShoppingBag } from "lucide-react";
-
+import { useAuth } from "../../auth/hooks/useAuth";
+import { useNavigate, useLocation } from "react-router-dom";
 import { getProductById } from "../api/productApi";
 import ProductGallery from "../components/ProductGallery";
 import VariantSelector from "../components/VariantSelector";
@@ -10,7 +11,10 @@ import "../styles/ProductDetailPage.css";
 
 function ProductDetailPage() {
     const { id } = useParams();
+    const { isAuthenticated, loading: authLoading } = useAuth();
 
+    const navigate = useNavigate();
+    const location = useLocation();
     const [product, setProduct] = useState(null);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
@@ -44,19 +48,19 @@ function ProductDetailPage() {
 
                     const initialColor = firstVariant?.color || "";
 
-const initialImage =
-    data.images.find(
-        image =>
-            normalizeColor(image.alt_text) ===
-            normalizeColor(initialColor)
-    ) ||
-    data.images.find(image => image.is_primary) ||
-    data.images[0] ||
-    null;
+                    const initialImage =
+                        data.images.find(
+                            image =>
+                                normalizeColor(image.alt_text) ===
+                                normalizeColor(initialColor)
+                        ) ||
+                        data.images.find(image => image.is_primary) ||
+                        data.images[0] ||
+                        null;
 
-setSelectedColor(initialColor);
-setSelectedSize("");
-setSelectedImage(initialImage);
+                    setSelectedColor(initialColor);
+                    setSelectedSize("");
+                    setSelectedImage(initialImage);
                 }
             } catch (err) {
                 if (!ignore) {
@@ -117,46 +121,62 @@ setSelectedImage(initialImage);
         variant => variant.stock > 0
     );
 
-  function handleColorChange(color) {
-    setSelectedColor(color);
+    function handleColorChange(color) {
+        setSelectedColor(color);
 
-    const matchingImage = product.images.find(
-        image =>
-            normalizeColor(image.alt_text) ===
-            normalizeColor(color)
-    );
+        const matchingImage = product.images.find(
+            image =>
+                normalizeColor(image.alt_text) ===
+                normalizeColor(color)
+        );
 
-    setSelectedImage(
-        matchingImage ||
-        product.images.find(image => image.is_primary) ||
-        product.images[0] ||
-        null
-    );
+        setSelectedImage(
+            matchingImage ||
+            product.images.find(image => image.is_primary) ||
+            product.images[0] ||
+            null
+        );
 
-    const availableVariant = variants.find(
-        variant =>
-            variant.color === color &&
-            variant.size === selectedSize &&
-            variant.stock > 0
-    );
+        const availableVariant = variants.find(
+            variant =>
+                variant.color === color &&
+                variant.size === selectedSize &&
+                variant.stock > 0
+        );
 
-    if (!availableVariant) {
-        setSelectedSize("");
-    }
-}
-
-function handleImageChange(image) {
-    const matchingVariant = variants.find(
-        variant =>
-            normalizeColor(variant.color) ===
-            normalizeColor(image.alt_text)
-    );
-
-    if (matchingVariant) {
-        handleColorChange(matchingVariant.color);
+        if (!availableVariant) {
+            setSelectedSize("");
+        }
     }
 
-    setSelectedImage(image);
+    function handleImageChange(image) {
+        const matchingVariant = variants.find(
+            variant =>
+                normalizeColor(variant.color) ===
+                normalizeColor(image.alt_text)
+        );
+
+        if (matchingVariant) {
+            handleColorChange(matchingVariant.color);
+        }
+
+        setSelectedImage(image);
+    }
+
+    function requireAuth() {
+    if (authLoading) {
+        return false;
+    }
+
+    if (!isAuthenticated) {
+        navigate("/login", {
+            state: { from: location }
+        });
+
+        return false;
+    }
+
+    return true;
 }
 
     function handleAddToCart() {
@@ -164,14 +184,17 @@ function handleImageChange(image) {
             return;
         }
 
-        // Cart API integration will be added later.
+        if (!requireAuth()) return;
+
         console.log("Selected variant:", selectedVariant.id);
     }
 
     function handleWishlist() {
-        // Wishlist API integration will be added later.
+        if (!requireAuth()) return;
+
         console.log("Wishlist product:", product.id);
     }
+
 
     return (
         <main className="product-detail">
@@ -186,13 +209,13 @@ function handleImageChange(image) {
 
             <div className="product-detail-layout">
 
-               <ProductGallery
-    key={product.id}
-    images={product.images}
-    productName={product.name}
-    selectedImage={selectedImage}
-    onImageChange={handleImageChange}
-/>
+                <ProductGallery
+                    key={product.id}
+                    images={product.images}
+                    productName={product.name}
+                    selectedImage={selectedImage}
+                    onImageChange={handleImageChange}
+                />
 
                 <section className="product-detail-info">
 
@@ -288,5 +311,6 @@ function handleImageChange(image) {
 function normalizeColor(color) {
     return (color || "").trim().toLowerCase();
 }
+
 
 export default ProductDetailPage;
