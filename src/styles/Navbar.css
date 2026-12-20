@@ -228,3 +228,36 @@
         transition-duration: 0.01ms !important;
     }
 }
+.account-menu {
+    position: relative;
+}
+
+.account-dropdown {
+    display: none;
+    position: absolute;
+    top: 100%;
+    right: 0;
+    min-width: 200px;
+    padding: 20px;
+    background: white;
+    border: 1px solid #e8e1d9;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+    z-index: 1000;
+}
+
+.account-menu:hover .account-dropdown,
+.account-menu:focus-within .account-dropdown {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.account-dropdown button {
+    background: none;
+    border: none;
+    text-align: left;
+    padding: 0;
+    cursor: pointer;
+    color: #a94442;
+    font: inherit;
+}
