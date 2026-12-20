@@ -8,7 +8,7 @@ import HomePage from "../features/home/pages/HomePage";
 import ProductDetailPage from "../features/products/pages/ProductDetailPage";
 import AuthProvider from "../features/auth/context/AuthProvider";
 import ProtectedRoute from "./router/ProtectedRoute";
-
+import RegisterPage from "../features/auth/pages/RegisterPage";
 function App() {
 
     return (
@@ -21,6 +21,7 @@ function App() {
     <Route path="/products" element={<ProductListPage />} />
     <Route path="/products/:id" element={<ProductDetailPage />} />
     <Route path="/login" element={<LoginPage />} />
+    <Route path="/register" element={<RegisterPage />} />
 
     {/* Protected routes */}
     <Route element={<ProtectedRoute />}>
