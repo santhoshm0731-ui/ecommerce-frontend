@@ -1,0 +1,141 @@
+.wishlist-page {
+    max-width: 1280px;
+    margin: auto;
+    padding: 45px 24px;
+    min-height: 75vh;
+}
+
+.wishlist-header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.wishlist-header h1 {
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+.wishlist-header p {
+    color: #777;
+}
+
+.wishlist-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 25px;
+}
+
+.wishlist-card {
+    border: 1px solid #e8e1d9;
+}
+
+.wishlist-image {
+    position: relative;
+    background: #f8f5f1;
+}
+
+.wishlist-image img,
+.wishlist-no-image {
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    display: block;
+}
+
+.wishlist-no-image {
+    display: grid;
+    place-items: center;
+    color: #777;
+}
+
+.wishlist-remove {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    background: white;
+    color: #a94442;
+    border: none;
+    border-radius: 50%;
+    width: 36px;
+    height: 36px;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+}
+
+.wishlist-remove:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.wishlist-info {
+    padding: 18px;
+}
+
+.wishlist-info h3 {
+    font-size: 15px;
+    margin-bottom: 10px;
+}
+
+.wishlist-info p {
+    font-weight: 600;
+    margin-bottom: 18px;
+}
+
+.wishlist-view {
+    display: block;
+    padding: 13px;
+    text-align: center;
+    background: #8b6b4d;
+    color: white;
+    text-decoration: none;
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+
+.wishlist-view:hover {
+    background: #73563c;
+}
+
+.wishlist-unavailable {
+    color: #a94442;
+    font-size: 13px;
+}
+
+.wishlist-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 20px;
+    padding: 70px 15px;
+}
+
+.wishlist-empty svg {
+    color: #8b6b4d;
+}
+
+.wishlist-empty p {
+    color: #777;
+}
+
+.wishlist-empty .wishlist-view {
+    padding: 15px 30px;
+}
+
+@media (max-width: 1000px) {
+    .wishlist-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 650px) {
+    .wishlist-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .wishlist-info {
+        padding: 12px;
+    }
+}

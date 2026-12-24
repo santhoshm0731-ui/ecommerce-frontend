@@ -1,11 +1,13 @@
 import { useState, useEffect } from "react";
 import { useParams, Link } from "react-router-dom";
-import { Heart, ShoppingBag } from "lucide-react";
+import { Heart } from "lucide-react";
 import { useAuth } from "../../auth/hooks/useAuth";
 import { useNavigate, useLocation } from "react-router-dom";
 import { getProductById } from "../api/productApi";
 import ProductGallery from "../components/ProductGallery";
 import VariantSelector from "../components/VariantSelector";
+import { useWishlist } from "../../wishlist/hooks/useWishlist";
+import { useCart } from "../../cart/hooks/useCart";
 
 import "../styles/ProductDetailPage.css";
 
@@ -22,6 +24,25 @@ function ProductDetailPage() {
     const [selectedColor, setSelectedColor] = useState("");
     const [selectedSize, setSelectedSize] = useState("");
     const [selectedImage, setSelectedImage] = useState(null);
+    const {
+    isWishlisted,
+    toggleWishlist,
+    loading: wishlistLoading,
+    processing
+} = useWishlist();
+const {
+    cart,
+    addItem,
+    loading: cartLoading,
+    processing: cartProcessing
+} = useCart();
+
+const [cartError, setCartError] = useState("");
+const [cartSuccess, setCartSuccess] = useState("");
+
+const [wishlistError, setWishlistError] = useState("");
+
+const wishlisted = product ? isWishlisted(product.id) : false;
 
     useEffect(() => {
         let ignore = false;
@@ -62,7 +83,7 @@ function ProductDetailPage() {
                     setSelectedSize("");
                     setSelectedImage(initialImage);
                 }
-            } catch (err) {
+            } catch {
                 if (!ignore) {
                     setError("Unable to load product");
                 }
@@ -179,21 +200,48 @@ function ProductDetailPage() {
     return true;
 }
 
-    function handleAddToCart() {
-        if (!selectedVariant || selectedVariant.stock <= 0) {
-            return;
-        }
+ async function handleAddToCart() {
+    if (!selectedVariant || selectedVariant.stock <= 0) return;
 
-        if (!requireAuth()) return;
+    if (!requireAuth()) return;
 
-        console.log("Selected variant:", selectedVariant.id);
+    if (cartLoading || cartProcessing) return;
+
+    setCartError("");
+    setCartSuccess("");
+
+    if (!cart) {
+        setCartError("Cart is unavailable. Please reload the page.");
+        return;
     }
 
-    function handleWishlist() {
-        if (!requireAuth()) return;
-
-        console.log("Wishlist product:", product.id);
+    try {
+        await addItem(selectedVariant.id, 1);
+        setCartSuccess("Product added to your bag.");
+    } catch (err) {
+        const data = err.response?.data;
+        setCartError(
+            data?.quantity?.[0] ||
+            data?.variant?.[0] ||
+            data?.detail ||
+            "Unable to add this product to your bag."
+        );
     }
+ }
+
+ async function handleWishlist() {
+    if (!requireAuth()) return;
+
+    if (!product || wishlistLoading || processing) return;
+
+    setWishlistError("");
+
+    try {
+        await toggleWishlist(product.id);
+    } catch {
+        setWishlistError("Unable to update wishlist. Please try again.");
+    }
+}
 
 
     return (
@@ -268,24 +316,49 @@ function ProductDetailPage() {
                     <div className="detail-actions">
 
                         <button
-                            className="add-to-bag"
-                            disabled={
-                                !selectedVariant ||
-                                selectedVariant.stock <= 0
-                            }
-                            onClick={handleAddToCart}
-                        >
-                            <ShoppingBag size={20} />
-                            ADD TO BAG
-                        </button>
+    type="button"
+    className="add-to-cart"
+    onClick={handleAddToCart}
+    disabled={
+        !selectedVariant ||
+        selectedVariant.stock <= 0 ||
+        authLoading ||
+        cartLoading ||
+        cartProcessing
+    }
+>
+    {cartProcessing ? "ADDING..." : "ADD TO BAG"}
+</button>
 
-                        <button
-                            className="wishlist-button"
-                            onClick={handleWishlist}
-                        >
-                            <Heart size={20} />
-                            WISHLIST
-                        </button>
+{cartSuccess && (
+    <p className="cart-success">{cartSuccess}</p>
+)}
+
+{cartError && (
+    <p className="cart-error">{cartError}</p>
+)}
+<button
+    type="button"
+    className={`wishlist-button ${wishlisted ? "wishlisted" : ""}`}
+    onClick={handleWishlist}
+    disabled={authLoading || wishlistLoading || processing}
+    aria-pressed={wishlisted}
+>
+    <Heart
+        size={20}
+        fill={wishlisted ? "currentColor" : "none"}
+    />
+
+    {processing
+        ? "PLEASE WAIT..."
+        : wishlisted
+            ? "WISHLISTED"
+            : "WISHLIST"}
+</button>
+
+{wishlistError && (
+    <p className="wishlist-error">{wishlistError}</p>
+)}
 
                     </div>
 
