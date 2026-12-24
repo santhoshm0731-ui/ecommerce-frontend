@@ -1,0 +1,286 @@
+.account-page {
+    max-width: 1200px;
+    margin: auto;
+    padding: 50px 24px;
+    min-height: 75vh;
+}
+
+.account-page h1 {
+    font-size: 32px;
+    margin-bottom: 8px;
+}
+
+.account-subtitle {
+    color: #777;
+    margin-bottom: 35px;
+}
+
+.account-layout {
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    gap: 30px;
+}
+
+.account-sidebar {
+    display: flex;
+    flex-direction: column;
+    align-self: start;
+    border: 1px solid #e8e1d9;
+}
+
+.account-sidebar button {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 20px;
+    background: white;
+    border: none;
+    text-align: left;
+    font: inherit;
+    cursor: pointer;
+}
+
+.account-sidebar .account-active {
+    background: #f8f5f1;
+    color: #8b6b4d;
+    border-left: 3px solid #8b6b4d;
+}
+
+.account-content {
+    padding: 35px;
+    border: 1px solid #e8e1d9;
+}
+
+.account-content h2 {
+    font-size: 22px;
+    margin-bottom: 30px;
+}
+
+.profile-field {
+    margin-bottom: 25px;
+}
+
+.profile-field label {
+    font-size: 13px;
+    color: #777;
+}
+
+.profile-field p {
+    margin-top: 8px;
+    font-size: 16px;
+}
+
+.profile-edit {
+    padding: 14px 28px;
+    background: #8b6b4d;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+
+.account-page button:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+@media (max-width: 768px) {
+    .account-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .account-content {
+        padding: 22px;
+    }
+}
+.profile-field input {
+    display: block;
+    width: 100%;
+    max-width: 450px;
+    padding: 13px;
+    margin-top: 10px;
+    border: 1px solid #ddd;
+    box-sizing: border-box;
+    font: inherit;
+}
+
+.profile-field input:focus {
+    outline: none;
+    border-color: #8b6b4d;
+}
+
+.profile-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.profile-cancel {
+    padding: 14px 28px;
+    border: 1px solid #8b6b4d;
+    background: white;
+    color: #8b6b4d;
+    cursor: pointer;
+}
+
+.profile-error {
+    color: #a94442;
+    margin-bottom: 15px;
+}
+.address-list-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.address-list-header h2 {
+    margin: 0;
+}
+
+.address-list-header button {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.address-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 20px;
+}
+
+.address-card {
+    border: 1px solid #e8e1d9;
+    padding: 22px;
+}
+
+.address-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+}
+
+.address-type {
+    text-transform: uppercase;
+    font-size: 12px;
+    font-weight: 600;
+    background: #f8f5f1;
+    color: #8b6b4d;
+    padding: 6px 12px;
+}
+
+.address-default {
+    color: #38734a;
+    font-size: 12px;
+}
+
+.address-details {
+    font-size: 14px;
+    line-height: 1.8;
+    color: #555;
+    overflow-wrap: anywhere;
+}
+
+.address-edit-button {
+    margin-top: 18px;
+    padding: 10px 18px;
+    border: 1px solid #8b6b4d;
+    background: white;
+    color: #8b6b4d;
+    cursor: pointer;
+    font: inherit;
+}
+
+.address-empty {
+    text-align: center;
+    padding: 45px 20px;
+    border: 1px dashed #ddd;
+}
+
+.address-empty p {
+    color: #777;
+    margin-top: 10px;
+}
+
+.address-form {
+    margin-bottom: 25px;
+    padding: 22px;
+    border: 1px solid #e8e1d9;
+}
+
+.address-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 20px;
+}
+
+.address-form select {
+    display: block;
+    width: 100%;
+    max-width: 450px;
+    padding: 13px;
+    margin-top: 10px;
+    border: 1px solid #ddd;
+    box-sizing: border-box;
+    font: inherit;
+    background: white;
+}
+
+.address-default-check {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 5px 0 20px;
+    color: #555;
+}
+
+.address-form-error {
+    white-space: pre-line;
+}
+
+@media (max-width: 600px) {
+    .address-form-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.address-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    border-top: 1px solid #e8e1d9;
+    margin-top: 18px;
+    padding-top: 15px;
+}
+
+.address-actions button {
+    background: transparent;
+    border: none;
+    color: #8b6b4d;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    padding: 0;
+}
+
+.address-actions .address-delete {
+    color: #a94442;
+}
+
+.address-actions .address-set-default {
+    margin-left: auto;
+}
+
+.address-actions button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.address-actions span {
+    font-size: 12px;
+    color: #777;
+}

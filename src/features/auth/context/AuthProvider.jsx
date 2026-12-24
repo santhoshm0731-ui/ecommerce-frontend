@@ -61,17 +61,24 @@ function AuthProvider({ children }) {
 
         setUser(null);
     }
+    async function refreshUser() {
+    const userData = await getCurrentUser();
+    setUser(userData);
+
+    return userData;
+}
 
     return (
        <AuthContext.Provider
     value={{
-        user,
-        loading,
-        sessionError,
-        isAuthenticated,
-        login,
-        logout
-    }}
+    user,
+    loading,
+    sessionError,
+    isAuthenticated,
+    login,
+    logout,
+    refreshUser
+}}
 >
     {children}
 </AuthContext.Provider>

@@ -1,9 +1,11 @@
-import { NavLink, useSearchParams } from "react-router-dom";
+import { Link, NavLink, useSearchParams } from "react-router-dom";
 import { User, Heart, ShoppingBag, Search } from "lucide-react";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../features/auth/hooks/useAuth";
 import title from "../assets/title.png";
+import { useWishlist } from "../features/wishlist/hooks/useWishlist";
+import { useCart } from "../features/cart/hooks/useCart";
 import "../styles/Navbar.css";
 
 
@@ -17,6 +19,8 @@ function Navbar() {
         && !searchParams.has("subcategory")
         && !searchParams.has("subcategory_name");
     const { user, isAuthenticated, loading, logout } = useAuth();
+    const { wishlistCount } = useWishlist();
+    const { cartCount } = useCart();
 
     function handleSearch(e) {
         e.preventDefault();
@@ -29,7 +33,7 @@ function Navbar() {
     try {
         await logout();
         navigate("/login", { replace: true });
-    } catch (error) {
+    } catch {
         alert("Unable to logout. Please try again.");
     }
 }
@@ -90,7 +94,7 @@ function Navbar() {
 
         {isAuthenticated && (
             <div className="account-dropdown">
-                <p>Hello, {user.name}</p>
+                <p>Hello, {user.first_name+" "+user.last_name}</p>
 
                 <NavLink to="/account">
                     My Account
@@ -103,8 +107,32 @@ function Navbar() {
         )}
     </div>
 )}
-                    <NavLink to="/wishlist" aria-label="Wishlist"><Heart size={19} aria-hidden="true" /></NavLink>
-                    <NavLink to="/cart" aria-label="Shopping cart"><ShoppingBag size={19} aria-hidden="true" /></NavLink>
+                    <NavLink
+    to="/wishlist"
+    className="nav-icon-wrapper"
+    aria-label={`Wishlist, ${wishlistCount} items`}
+>
+    <Heart size={22} />
+
+    {isAuthenticated && wishlistCount > 0 && (
+        <span className="nav-count">
+            {wishlistCount}
+        </span>
+    )}
+</NavLink>
+                    <Link
+  to="/cart"
+  className="navbar-cart-link"
+  aria-label={`Shopping bag, ${cartCount} items`}
+>
+  <ShoppingBag size={23} strokeWidth={1.5} />
+
+  {cartCount > 0 && (
+    <span className="navbar-cart-badge">
+      {cartCount > 99 ? "99+" : cartCount}
+    </span>
+  )}
+</Link>
                 </div>
             </div>
         </nav>
