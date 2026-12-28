@@ -88,7 +88,7 @@ function Navbar() {
                 <div className="site-navbar__actions">
                     {!loading && (
     <div className="account-menu">
-        <NavLink to={isAuthenticated ? "/account" : "/login"}>
+        <NavLink aria-label={isAuthenticated ? "My account" : "Sign in"} to={isAuthenticated ? "/account" : "/login"}>
             <User size={22} />
         </NavLink>
 
@@ -97,11 +97,15 @@ function Navbar() {
                 <p>Hello, {user.first_name+" "+user.last_name}</p>
 
                 <NavLink to="/account">
-                    My Account
+                    My account
                 </NavLink>
 
+                <Link to="/orders">
+                    My orders
+                </Link>
+
                 <button onClick={handleLogout}>
-                    Logout
+                    Sign out
                 </button>
             </div>
         )}

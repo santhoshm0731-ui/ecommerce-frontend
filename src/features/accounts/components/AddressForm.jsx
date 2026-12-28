@@ -85,7 +85,7 @@ const [form, setForm] = useState(() => {
 
             <div className="address-form-grid">
                 <div className="profile-field">
-                    <label htmlFor="address-type">Address Type</label>
+                    <label htmlFor="address-type">Address type</label>
                     <select id="address-type" name="type" value={form.type} onChange={handleChange}>
                         <option value="home">Home</option>
                         <option value="office">Office</option>
@@ -94,12 +94,12 @@ const [form, setForm] = useState(() => {
                 </div>
 
                 <div className="profile-field">
-                    <label htmlFor="home_no">House / Flat Number</label>
+                    <label htmlFor="home_no">House / flat number</label>
                     <input id="home_no" name="home_no" value={form.home_no} onChange={handleChange} required />
                 </div>
 
                 <div className="profile-field">
-                    <label htmlFor="building_name">Building Name</label>
+                    <label htmlFor="building_name">Building name</label>
                     <input id="building_name" name="building_name" value={form.building_name} onChange={handleChange} required />
                 </div>
 
@@ -109,7 +109,7 @@ const [form, setForm] = useState(() => {
                 </div>
 
                 <div className="profile-field">
-                    <label htmlFor="nearby_landmark">Nearby Landmark</label>
+                    <label htmlFor="nearby_landmark">Nearby landmark</label>
                     <input id="nearby_landmark" name="nearby_landmark" value={form.nearby_landmark} onChange={handleChange} required />
                 </div>
 
@@ -140,11 +140,11 @@ const [form, setForm] = useState(() => {
             </label>
 
             <div className="profile-actions">
-                <button className="profile-edit" type="submit" disabled={saving}>
-                    {saving ? "SAVING..." : isEditing ? "SAVE CHANGES" : "SAVE ADDRESS"}
+                <button className="button button--primary profile-edit" type="submit" disabled={saving}>
+                    {saving ? "Saving…" : isEditing ? "Save changes" : "Save address"}
                 </button>
-                <button className="profile-cancel" type="button" onClick={onCancel} disabled={saving}>
-                    CANCEL
+                <button className="button profile-cancel" type="button" onClick={onCancel} disabled={saving}>
+                    Cancel
                 </button>
             </div>
         </form>

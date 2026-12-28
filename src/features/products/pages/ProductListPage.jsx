@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { SlidersHorizontal } from "lucide-react";
 import { useSearchParams } from "react-router-dom";
 import { getProducts } from "../api/productApi";
 import ProductCard from "../components/ProductCard";
@@ -86,23 +87,22 @@ function ProductListPage() {
         ? `Search results for "${search}"`
         : searchParams.get("subcategory_name")
             || categoryNames[searchParams.get("category")]
-            || "All Products";
+            || "All products";
 
     return (
         <main className="product-list">
             <header className="product-list__header">
-                <span className="product-list__eyebrow">THE VASTHRAA EDIT</span>
                 <h1>{title}</h1>
-                <p>
-                    {search
-                        ? "Thoughtfully chosen pieces, matched to your search."
-                        : "Find the pieces that feel like you."}
-                </p>
             </header>
 
             <SubcategoryBar />
 
             <div className="product-layout">
+                <label className="button filter-toggle">
+                    <input type="checkbox" aria-controls="product-filters" />
+                    <SlidersHorizontal size={16} aria-hidden="true" />
+                    Filters
+                </label>
                 <FilterSidebar />
 
                 <section className="product-results" aria-label="Product results">
@@ -114,9 +114,12 @@ function ProductListPage() {
                         <p className="product-list__status" role="alert">{error}</p>
                     ) : (
                         <>
-             <div className="product-toolbar">
-    <SortBar />
-</div>
+                            <div className="product-toolbar">
+                                <span className="product-count">
+                                    {visibleProducts.length} {visibleProducts.length === 1 ? "style" : "styles"} shown
+                                </span>
+                                <SortBar />
+                            </div>
 
                             {visibleProducts.length === 0 ? (
                                 <div className="empty-products">

@@ -47,7 +47,7 @@ function ProductCard({ product, filters }) {
                 />
             ) : (
                 <div className="product-image-placeholder">
-                    No Image Available
+                    No image available
                 </div>
             )}
 
@@ -62,7 +62,7 @@ function ProductCard({ product, filters }) {
 
                 {!inStock && (
                     <span className="out-of-stock">
-                        Out of Stock
+                        Out of stock
                     </span>
                 )}
             </div>

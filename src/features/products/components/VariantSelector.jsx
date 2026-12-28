@@ -41,7 +41,7 @@ function VariantSelector({
             </section>
 
             <section className="variant-section">
-                <h4>Select Size</h4>
+                <h4>Select size</h4>
 
                 <div className="variant-options">
                     {sizes.map(size => {

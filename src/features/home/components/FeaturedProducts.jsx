@@ -37,13 +37,10 @@ function FeaturedProducts() {
 
     return (
         <section className="home-featured">
-            <div className="home-section-heading home-section-heading--featured">
-                <div>
-                    <span className="home-eyebrow">A FEW GOOD FINDS</span>
-                    <h2>In the rotation.</h2>
-                </div>
-                <Link to="/products" className="home-text-link">
-                    Shop all styles
+            <div className="home-section-heading">
+                <h2>Featured styles</h2>
+                <Link to="/products" className="text-action">
+                    View all
                     <span aria-hidden="true">→</span>
                 </Link>
             </div>

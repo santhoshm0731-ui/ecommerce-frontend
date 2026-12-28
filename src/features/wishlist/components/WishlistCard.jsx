@@ -30,7 +30,7 @@ function WishlistCard({ item, onRemove, processing }) {
                         />
                     ) : (
                         <div className="wishlist-no-image">
-                            No Image
+                            No image
                         </div>
                     )}
                 </Link>
@@ -52,14 +52,14 @@ function WishlistCard({ item, onRemove, processing }) {
 
                 {available ? (
                     <Link
-                        className="wishlist-view"
+                        className="text-action wishlist-view"
                         to={`/products/${product.id}`}
                     >
-                        VIEW PRODUCT
+                        View product
                     </Link>
                 ) : (
                     <span className="wishlist-unavailable">
-                        Currently Unavailable
+                        Currently unavailable
                     </span>
                 )}
             </div>

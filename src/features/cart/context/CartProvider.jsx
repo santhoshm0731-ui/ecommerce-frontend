@@ -145,7 +145,8 @@ function CartProvider({ children }) {
                 cartTotal,
                 addItem,
                 updateQuantity,
-                removeItem
+                removeItem,
+                reloadCartItems
             }}
         >
             {children}

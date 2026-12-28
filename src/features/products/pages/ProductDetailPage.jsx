@@ -109,7 +109,7 @@ const wishlisted = product ? isWishlisted(product.id) : false;
         return (
             <div className="detail-status">
                 <h2>{error || "Product unavailable"}</h2>
-                <Link to="/products">Continue Shopping</Link>
+                <Link to="/products">Continue shopping</Link>
             </div>
         );
     }
@@ -267,10 +267,6 @@ const wishlisted = product ? isWishlisted(product.id) : false;
 
                 <section className="product-detail-info">
 
-                    <span className="detail-eyebrow">
-                        THE VASTHRAA EDIT
-                    </span>
-
                     <h1>{product.name}</h1>
 
                     <p className="detail-price">
@@ -294,18 +290,18 @@ const wishlisted = product ? isWishlisted(product.id) : false;
                     <div className="stock-status">
                         {!inStock ? (
                             <span className="stock-unavailable">
-                                Out of Stock
+                                Out of stock
                             </span>
                         ) : selectedVariant ? (
                             selectedVariant.stock > 0 ? (
                                 <span className="stock-available">
                                     {selectedVariant.stock <= 5
-                                        ? `Only ${selectedVariant.stock} left!`
-                                        : "In Stock"}
+                                        ? `Only ${selectedVariant.stock} left`
+                                        : "In stock"}
                                 </span>
                             ) : (
                                 <span className="stock-unavailable">
-                                    Out of Stock
+                                    Out of stock
                                 </span>
                             )
                         ) : (
@@ -317,7 +313,7 @@ const wishlisted = product ? isWishlisted(product.id) : false;
 
                         <button
     type="button"
-    className="add-to-cart"
+    className="button button--primary add-to-cart"
     onClick={handleAddToCart}
     disabled={
         !selectedVariant ||
@@ -327,7 +323,7 @@ const wishlisted = product ? isWishlisted(product.id) : false;
         cartProcessing
     }
 >
-    {cartProcessing ? "ADDING..." : "ADD TO BAG"}
+    {cartProcessing ? "Adding…" : "Add to bag"}
 </button>
 
 {cartSuccess && (
@@ -339,7 +335,7 @@ const wishlisted = product ? isWishlisted(product.id) : false;
 )}
 <button
     type="button"
-    className={`wishlist-button ${wishlisted ? "wishlisted" : ""}`}
+    className={`button wishlist-button ${wishlisted ? "wishlisted" : ""}`}
     onClick={handleWishlist}
     disabled={authLoading || wishlistLoading || processing}
     aria-pressed={wishlisted}
@@ -350,10 +346,10 @@ const wishlisted = product ? isWishlisted(product.id) : false;
     />
 
     {processing
-        ? "PLEASE WAIT..."
+        ? "Please wait…"
         : wishlisted
-            ? "WISHLISTED"
-            : "WISHLIST"}
+            ? "Saved"
+            : "Save"}
 </button>
 
 {wishlistError && (
@@ -362,18 +358,11 @@ const wishlisted = product ? isWishlisted(product.id) : false;
 
                     </div>
 
-                    <div className="additional-info">
-                        <h3>Product Details</h3>
-
-                        <p>{product.description}</p>
-
-                        {selectedVariant && (
-                            <p>
-                                <strong>Product Code:</strong>{" "}
-                                {selectedVariant.sku}
-                            </p>
-                        )}
-                    </div>
+                    {selectedVariant && (
+                        <div className="additional-info">
+                            <strong>Product code</strong> {selectedVariant.sku}
+                        </div>
+                    )}
 
                 </section>
 

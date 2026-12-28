@@ -1,5 +1,6 @@
 import { useAuth } from "../../auth/hooks/useAuth";
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { updateProfile } from "../api/accountApi";
 import { User, MapPin, Package } from "lucide-react";
 import AddressList from "../components/AddressList";
@@ -7,6 +8,7 @@ import "../styles/Account.css";
 
 function AccountPage() {
     const { user, refreshUser } = useAuth();
+    const navigate = useNavigate();
 
 const [isEditing, setIsEditing] = useState(false);
 const [saving, setSaving] = useState(false);
@@ -66,9 +68,9 @@ async function handleSave(e) {
     return (
         <main className="account-page">
 
-            <h1>My Account</h1>
+            <h1>My account</h1>
             <p className="account-subtitle">
-                Welcome back, {user?.name}
+                Welcome back{user?.name ? `, ${user.name}` : ""}
             </p>
 
             <div className="account-layout">
@@ -79,7 +81,7 @@ async function handleSave(e) {
     onClick={() => setActiveTab("profile")}
 >
     <User size={19} />
-    Personal Information
+    Personal information
 </button>
 
 <button
@@ -87,25 +89,25 @@ async function handleSave(e) {
     onClick={() => setActiveTab("addresses")}
 >
     <MapPin size={19} />
-    My Addresses
+    My addresses
 </button>
 
-                    <button disabled>
+                    <button type="button" onClick={() => navigate("/orders")}>
                         <Package size={19} />
-                        My Orders
+                        My orders
                     </button>
                 </aside>
 
-                <section className="account-content">
+                <section className="surface account-content">
     {activeTab === "profile" ? (
         <>
-              <h2>Personal Information</h2>
+              <h2>Personal information</h2>
 
     {isEditing ? (
         <form onSubmit={handleSave}>
 
             <div className="profile-field">
-                <label htmlFor="first_name">First Name</label>
+                <label htmlFor="first_name">First name</label>
                 <input
                     id="first_name"
                     name="first_name"
@@ -116,7 +118,7 @@ async function handleSave(e) {
             </div>
 
             <div className="profile-field">
-                <label htmlFor="last_name">Last Name</label>
+                <label htmlFor="last_name">Last name</label>
                 <input
                     id="last_name"
                     name="last_name"
@@ -130,19 +132,19 @@ async function handleSave(e) {
             <div className="profile-actions">
                 <button
                     type="submit"
-                    className="profile-edit"
+                    className="button button--primary profile-edit"
                     disabled={saving}
                 >
-                    {saving ? "SAVING..." : "SAVE CHANGES"}
+                    {saving ? "Saving…" : "Save changes"}
                 </button>
 
                 <button
                     type="button"
-                    className="profile-cancel"
+                    className="button profile-cancel"
                     disabled={saving}
                     onClick={() => setIsEditing(false)}
                 >
-                    CANCEL
+                    Cancel
                 </button>
             </div>
 
@@ -150,25 +152,25 @@ async function handleSave(e) {
     ) : (
         <>
             <div className="profile-field">
-                <label>Full Name</label>
+                <label>Full name</label>
                 <p>{`${user?.first_name ?? ""} ${user?.last_name ?? ""}`.trim()}</p>
             </div>
 
             <div className="profile-field">
-                <label>Email Address</label>
+                <label>Email address</label>
                 <p>{user?.email}</p>
             </div>
 
             <div className="profile-field">
-                <label>Phone Number</label>
+                <label>Phone number</label>
                 <p>{user?.phone}</p>
             </div>
 
             <button
-                className="profile-edit"
+                className="button button--primary profile-edit"
                 onClick={handleEdit}
             >
-                EDIT PROFILE
+                Edit profile
             </button>
         </>
     )}

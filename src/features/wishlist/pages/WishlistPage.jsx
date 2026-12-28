@@ -30,7 +30,7 @@ function WishlistPage() {
         <main className="wishlist-page">
 
             <header className="wishlist-header">
-                <h1>My Wishlist</h1>
+                <h1>My wishlist</h1>
                 <p>Your favourite styles, saved for later.</p>
             </header>
 
@@ -50,8 +50,8 @@ function WishlistPage() {
 
                     <p>Save the styles you love and find them here.</p>
 
-                    <Link to="/products" className="wishlist-view">
-                        EXPLORE COLLECTION
+                    <Link to="/products" className="button button--primary wishlist-view">
+                        Shop the collection
                     </Link>
                 </div>
             ) : (

@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { ShoppingBag } from "lucide-react";
-
+import { useNavigate } from "react-router-dom";
 import { useCart } from "../hooks/useCart";
 import CartItem from "../components/CartItem";
 import CartSummary from "../components/CartSummary";
@@ -21,6 +21,11 @@ function CartPage() {
   } = useCart();
 
   const [actionError, setActionError] = useState("");
+  const navigate = useNavigate();
+
+const handleCheckout = () => {
+    navigate("/checkout");
+};
 
   async function handleUpdateQuantity(itemId, quantity) {
     setActionError("");
@@ -52,16 +57,12 @@ function CartPage() {
     }
   }
 
-  function handleCheckout() {
-    // Checkout integration will be implemented later.
-    console.log("Proceed to checkout");
-  }
+
 
   if (loading) {
     return (
       <main className="cart-page">
         <div className="cart-loading" role="status">
-          <div className="cart-spinner"></div>
           <p>Loading your shopping bag...</p>
         </div>
       </main>
@@ -77,10 +78,11 @@ function CartPage() {
           <p>{error}</p>
 
           <button
+            className="button button--primary"
             type="button"
             onClick={() => window.location.reload()}
           >
-            TRY AGAIN
+            Try again
           </button>
         </div>
       </main>
@@ -102,9 +104,9 @@ function CartPage() {
 
           <Link
             to="/"
-            className="cart-continue-shopping"
+            className="button button--primary cart-continue-shopping"
           >
-            CONTINUE SHOPPING
+            Continue shopping
           </Link>
         </div>
       </main>
@@ -115,7 +117,7 @@ function CartPage() {
     <main className="cart-page">
       <div className="cart-container">
         <header className="cart-header">
-          <h1>Shopping Bag</h1>
+          <h1>Shopping bag</h1>
 
           <p>
             {cartCount} {cartCount === 1 ? "item" : "items"}
@@ -142,9 +144,9 @@ function CartPage() {
 
             <Link
               to="/"
-              className="cart-continue-link"
+              className="text-action cart-continue-link"
             >
-              Continue Shopping
+              Continue shopping
             </Link>
           </section>
 

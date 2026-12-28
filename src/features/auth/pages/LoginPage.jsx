@@ -13,9 +13,12 @@ function LoginPage() {
     const navigate = useNavigate();
     const location = useLocation();
     const from = location.state?.from;
-    const redirectTo = from
-    ? from.pathname + from.search + from.hash
-    : "/";
+    const redirectTo =
+        typeof from === "string"
+            ? from
+            : from
+                ? `${from.pathname ?? "/"}${from.search ?? ""}${from.hash ?? ""}`
+                : "/";
 
     const [showPassword, setShowPassword] = useState(false);
     const [loading, setLoading] = useState(false);
@@ -65,23 +68,19 @@ function LoginPage() {
     return (
         <main className="auth-page">
 
-            <section className="auth-card">
+            <section className="surface auth-card">
 
-                <span className="auth-eyebrow">
-                    THE VASTHRAA EDIT
-                </span>
-
-                <h1>Welcome Back</h1>
+                <h1>Welcome back</h1>
 
                 <p className="auth-subtitle">
-                    Your style journey continues here.
+                    Sign in to view your orders and saved items.
                 </p>
 
                 <form onSubmit={handleSubmit}>
 
                     <div className="auth-field">
                         <label htmlFor="email">
-                            Email Address
+                            Email address
                         </label>
 
                         <input
@@ -139,18 +138,18 @@ function LoginPage() {
 
                     <button
                         type="submit"
-                        className="auth-submit"
+                        className="button button--primary auth-submit"
                         disabled={loading}
                     >
-                        {loading ? "Signing in..." : "SIGN IN"}
+                        {loading ? "Signing in..." : "Sign in"}
                     </button>
 
                 </form>
 
                 <p className="auth-footer">
-                    New to VASTHRAA?{" "}
+                    New to Vasthraa?{" "}
                     <Link to="/register">
-                        Create an Account
+                        Create an account
                     </Link>
                 </p>
 

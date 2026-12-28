@@ -6,8 +6,8 @@ const labels = {
     max_price: "Max ₹",
     size: "Size: ",
     color: "Color: ",
-    in_stock: "In Stock",
-    new_arrivals: "New Arrivals"
+    in_stock: "In stock",
+    new_arrivals: "New arrivals"
 };
 
 function ActiveFilters() {
