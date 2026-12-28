@@ -5,46 +5,25 @@ function HeroBanner() {
     return (
         <section className="home-hero">
             <div className="home-hero__copy">
-                <span className="home-eyebrow">
-                    <span className="home-eyebrow__line" />
-                    THE VASTHRAA EDIT
-                </span>
-                <h1>
-                    A little more
-                    <em> you.</em>
-                </h1>
-                <p>
-                    Everyday pieces, thoughtfully picked for every side of
-                    your story.
-                </p>
+                <h1>Everyday wear for the family</h1>
+                <p>Shop clothing for men, women and kids.</p>
                 <div className="home-hero__actions">
-                    <Link to="/products" className="home-button">
-                        Explore the collection
+                    <Link to="/products" className="button button--primary">
+                        Shop all styles
                         <ArrowRight size={17} aria-hidden="true" />
                     </Link>
-                    <a className="home-text-link" href="#home-categories">
-                        Find your fit
-                        <ArrowDown size={15} aria-hidden="true" />
+                    <a className="text-action" href="#home-categories">
+                        Categories
+                        <ArrowDown size={16} aria-hidden="true" />
                     </a>
-                </div>
-                <div className="home-hero__note">
-                    <span>MEN</span>
-                    <i />
-                    <span>WOMEN</span>
-                    <i />
-                    <span>KIDS</span>
                 </div>
             </div>
             <div className="home-hero__visual">
                 <img
                     src="/images/banner.png"
-                    alt="A family sharing a moment in relaxed Vasthraa styles"
+                    alt="A family in relaxed shirts, a green top and a pleated skirt"
                     fetchPriority="high"
                 />
-                <div className="home-hero__stamp">
-                    <span>STYLE FOR</span>
-                    <strong>Every chapter</strong>
-                </div>
             </div>
         </section>
     );

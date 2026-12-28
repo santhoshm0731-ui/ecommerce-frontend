@@ -104,22 +104,18 @@ function RegisterPage() {
 
     return (
         <main className="auth-page">
-            <section className="auth-card">
+            <section className="surface auth-card">
 
-                <span className="auth-eyebrow">
-                    THE VASTHRAA EDIT
-                </span>
-
-                <h1>Create an Account</h1>
+                <h1>Create an account</h1>
 
                 <p className="auth-subtitle">
-                    Begin your personal style journey.
+                    Save your addresses and track your orders.
                 </p>
 
                 <form onSubmit={handleSubmit}>
 
                     <div className="auth-field">
-                        <label htmlFor="first_name">First Name</label>
+                        <label htmlFor="first_name">First name</label>
                         <input
                             id="first_name"
                             type="text"
@@ -133,7 +129,7 @@ function RegisterPage() {
                     </div>
 
                     <div className="auth-field">
-                        <label htmlFor="email">Email Address</label>
+                        <label htmlFor="email">Email address</label>
                         <input
                             id="email"
                             type="email"
@@ -147,7 +143,7 @@ function RegisterPage() {
                     </div>
 
                     <div className="auth-field">
-                        <label htmlFor="phone">Phone Number</label>
+                        <label htmlFor="phone">Phone number</label>
                         <input
                             id="phone"
                             type="tel"
@@ -202,7 +198,7 @@ function RegisterPage() {
 
                     <div className="auth-field">
                         <label htmlFor="confirmPassword">
-                            Confirm Password
+                            Confirm password
                         </label>
 
                         <input
@@ -225,19 +221,19 @@ function RegisterPage() {
 
                     <button
                         type="submit"
-                        className="auth-submit"
+                        className="button button--primary auth-submit"
                         disabled={loading}
                     >
                         {loading
                             ? "Creating account..."
-                            : "CREATE ACCOUNT"}
+                            : "Create account"}
                     </button>
 
                 </form>
 
                 <p className="auth-footer">
                     Already have an account?{" "}
-                    <Link to="/login">Sign In</Link>
+                    <Link to="/login">Sign in</Link>
                 </p>
 
             </section>

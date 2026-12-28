@@ -12,7 +12,7 @@ function ProductGallery({
     if (!currentImage) {
         return (
             <div className="gallery-placeholder">
-                No Image Available
+                No image available
             </div>
         );
     }

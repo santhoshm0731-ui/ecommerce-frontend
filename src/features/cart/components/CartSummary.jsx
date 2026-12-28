@@ -24,9 +24,9 @@ function CartSummary({
   );
 
   return (
-    <aside className="cart-summary">
+    <aside className="surface cart-summary">
       <h2 className="cart-summary-title">
-        PRICE DETAILS
+        Bag summary
       </h2>
 
       <div className="cart-summary-details">
@@ -61,7 +61,7 @@ function CartSummary({
 
       <button
         type="button"
-        className="cart-checkout-button"
+        className="button button--primary cart-checkout-button"
         disabled={
           items.length === 0 ||
           processing ||
@@ -69,7 +69,7 @@ function CartSummary({
         }
         onClick={onCheckout}
       >
-        PROCEED TO CHECKOUT
+        Proceed to checkout
       </button>
 
       <div className="cart-secure-checkout">

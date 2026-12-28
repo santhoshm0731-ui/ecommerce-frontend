@@ -10,26 +10,26 @@ const categorySizes = {
 const allSizes = [...new Set(Object.values(categorySizes).flat())];
 
 const colors = [
-    { name: "Black", hex: "#222222" },
-    { name: "White", hex: "#ffffff" },
-    { name: "Grey", hex: "#808080" },
-    { name: "Blue", hex: "#3975bb" },
-    { name: "Navy", hex: "#172554" },
-    { name: "Pink", hex: "#ec9bb0" },
-    { name: "Beige", hex: "#d8c3a5" },
-    { name: "Cream", hex: "#fffdd0" },
-    { name: "Brown", hex: "#795548" },
-    { name: "Maroon", hex: "#800000" },
-    { name: "Lavender", hex: "#c4b5fd" },
-    { name: "Sage Green", hex: "#9caf88" },
-    { name: "Yellow", hex: "#facc15" },
-    { name: "Teal", hex: "#008080" },
-    { name: "Mustard", hex: "#d4a017" },
-    { name: "Indigo", hex: "#3f51b5" },
-    { name: "Ivory", hex: "#fffff0" },
-    { name: "Burgundy", hex: "#800020" },
-    { name: "Champagne", hex: "#f7e7ce" },
-    { name: "Light Blue", hex: "#add8e6" }
+    { name: "Black", swatch: "var(--swatch-black)" },
+    { name: "White", swatch: "var(--swatch-white)" },
+    { name: "Grey", swatch: "var(--swatch-grey)" },
+    { name: "Blue", swatch: "var(--swatch-blue)" },
+    { name: "Navy", swatch: "var(--swatch-navy)" },
+    { name: "Pink", swatch: "var(--swatch-pink)" },
+    { name: "Beige", swatch: "var(--swatch-beige)" },
+    { name: "Cream", swatch: "var(--swatch-cream)" },
+    { name: "Brown", swatch: "var(--swatch-brown)" },
+    { name: "Maroon", swatch: "var(--swatch-maroon)" },
+    { name: "Lavender", swatch: "var(--swatch-lavender)" },
+    { name: "Sage Green", swatch: "var(--swatch-sage-green)" },
+    { name: "Yellow", swatch: "var(--swatch-yellow)" },
+    { name: "Teal", swatch: "var(--swatch-teal)" },
+    { name: "Mustard", swatch: "var(--swatch-mustard)" },
+    { name: "Indigo", swatch: "var(--swatch-indigo)" },
+    { name: "Ivory", swatch: "var(--swatch-ivory)" },
+    { name: "Burgundy", swatch: "var(--swatch-burgundy)" },
+    { name: "Champagne", swatch: "var(--swatch-champagne)" },
+    { name: "Light Blue", swatch: "var(--swatch-light-blue)" }
 ];
 
 const filterKeys = [
@@ -97,19 +97,19 @@ function FilterSidebar() {
     }
 
     return (
-        <aside className="filter-sidebar">
+        <aside id="product-filters" className="filter-sidebar">
 
             <div className="filter-header">
                 <h3>Filters</h3>
                 <button onClick={clearFilters}>
-                    Clear All
+                    Clear all
                 </button>
             </div>
 
             {/* Budget Shopping */}
 
             <section className="filter-section">
-                <h4>Shop by Budget</h4>
+                <h4>Budget</h4>
 
                 <div className="budget-options">
                     {[499, 999, 1499].map(price => (
@@ -126,7 +126,7 @@ function FilterSidebar() {
                                 max_price: price
                             })}
                         >
-                            ₹{price} & Below
+                            ₹{price} or less
                         </button>
                     ))}
                 </div>
@@ -135,7 +135,7 @@ function FilterSidebar() {
             {/* Custom Price */}
 
             <section className="filter-section">
-                <h4>Price Range</h4>
+                <h4>Price range</h4>
 
                 <form
                     onSubmit={applyPrice}
@@ -163,7 +163,7 @@ function FilterSidebar() {
                         />
                     </div>
 
-                    <button className="apply-price" type="submit">
+                    <button className="button apply-price" type="submit">
                         Apply
                     </button>
                 </form>
@@ -172,7 +172,7 @@ function FilterSidebar() {
             {/* Size */}
 
             <section className="filter-section">
-                <h4>Find Your Fit</h4>
+                <h4>Size</h4>
 
                 <div className="size-options">
                     {sizes.map(size => (
@@ -195,7 +195,7 @@ function FilterSidebar() {
             {/* Colors */}
 
             <section className="filter-section">
-                <h4>Color Palette</h4>
+                <h4>Color</h4>
 
                 <div className="color-options">
                     {colors.map(color => (
@@ -209,7 +209,7 @@ function FilterSidebar() {
                                     ? "color-swatch selected-color"
                                     : "color-swatch"
                             }
-                            style={{ backgroundColor: color.hex }}
+                            style={{ backgroundColor: color.swatch }}
                             onClick={() => toggleFilter("color", color.name)}
                         />
                     ))}
@@ -233,7 +233,7 @@ function FilterSidebar() {
                         checked={searchParams.get("in_stock") === "true"}
                         onChange={() => toggleFilter("in_stock", "true")}
                     />
-                    In Stock Only
+                    In stock only
                 </label>
             </section>
 
@@ -248,7 +248,7 @@ function FilterSidebar() {
                         checked={searchParams.get("new_arrivals") === "true"}
                         onChange={() => toggleFilter("new_arrivals", "true")}
                     />
-                    New Arrivals
+                    New arrivals
                 </label>
 
                 <small className="filter-hint">

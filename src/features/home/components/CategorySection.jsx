@@ -11,18 +11,8 @@ function CategorySection() {
     return (
         <section className="home-categories" id="home-categories">
             <div className="home-section-heading">
-                <div>
-                    <span className="home-eyebrow">
-                        MADE FOR YOUR EVERYDAY
-                    </span>
-                    <h2>Find your kind of style.</h2>
-                </div>
-                <p>
-                    Good outfits start with pieces that feel like you.
-                    Explore the collections.
-                </p>
+                <h2>Shop by category</h2>
             </div>
-
             <div className="home-category-grid">
                 {categories.map((category) => (
                     <Link
@@ -30,17 +20,9 @@ function CategorySection() {
                         to={`/products?category=${category.id}`}
                         className="home-category-card"
                     >
-                        <div className="home-category-card__image">
-                            <img src={category.image} alt="" loading="lazy" />
-                            <span className="home-category-card__tag">
-                                DISCOVER
-                            </span>
-                        </div>
+                        <img src={category.image} alt="" loading="lazy" />
                         <div className="home-category-card__footer">
-                            <div>
-                                <span>THE COLLECTION</span>
-                                <h3>{category.name}</h3>
-                            </div>
+                            <h3>{category.name}</h3>
                             <ArrowUpRight size={21} aria-hidden="true" />
                         </div>
                     </Link>

@@ -45,7 +45,7 @@ function AddressCard({
         disabled={disabled}
         onClick={() => onEdit(address)}
     >
-        EDIT
+        Edit
     </button>
 
     <button
@@ -54,7 +54,7 @@ function AddressCard({
         disabled={disabled}
         onClick={() => onDelete(address.id)}
     >
-        DELETE
+        Delete
     </button>
 
     {!address.is_default && (
@@ -64,7 +64,7 @@ function AddressCard({
             disabled={disabled}
             onClick={() => onSetDefault(address.id)}
         >
-            SET AS DEFAULT
+            Set as default
         </button>
     )}
 

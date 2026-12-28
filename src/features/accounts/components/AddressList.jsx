@@ -59,7 +59,7 @@ async function handleDeleteAddress(addressId) {
     try {
         await deleteAddress(addressId);
         await reloadAddresses();
-    } catch (err) {
+    } catch {
         setError("Unable to delete or reload addresses.");
     } finally {
         setProcessingId(null);
@@ -73,7 +73,7 @@ async function handleSetDefault(addressId) {
     try {
         await setDefaultAddress(addressId);
         await reloadAddresses();
-    } catch (err) {
+    } catch {
         setError("Unable to update or reload addresses.");
     } finally {
         setProcessingId(null);
@@ -140,15 +140,15 @@ async function handleSetDefault(addressId) {
     return (
         <section>
             <div className="address-list-header">
-                <h2>My Addresses</h2>
+                <h2>My addresses</h2>
 
                 <button
-                    className="profile-edit"
+                    className="button profile-edit"
                     type="button"
                     onClick={handleAddAddress}
                 >
                     <Plus size={16} />
-                    {showForm && !editingAddress ? "CANCEL" : "ADD ADDRESS"}
+                    {showForm && !editingAddress ? "Cancel" : "Add address"}
                 </button>
             </div>
 
