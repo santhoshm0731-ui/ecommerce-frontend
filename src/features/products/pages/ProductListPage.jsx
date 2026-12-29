@@ -7,6 +7,7 @@ import SubcategoryBar from "../components/SubcategoryBar";
 import FilterSidebar from "../components/FilterSidebar";
 import ActiveFilters from "../components/ActiveFilters";
 import SortBar from "../components/SortBar";
+import SEO from "../../components/SEO";
 import "../styles/ProductListPage.css";
 
 const categoryNames = {
@@ -161,6 +162,11 @@ function ProductListPage() {
                     )}
                 </section>
             </div>
+            <SEO
+  title="Shop All Products"
+  description="Explore the latest fashion and clothing collections at VASTHRAA."
+  path="/products"
+/>
         </main>
     );
 }

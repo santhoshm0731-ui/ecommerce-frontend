@@ -367,6 +367,14 @@ const wishlisted = product ? isWishlisted(product.id) : false;
                 </section>
 
             </div>
+            <SEO
+  title={product.name}
+  description={
+    product.description ||
+    `Shop ${product.name} online at VASTHRAA.`
+  }
+  path={`/products/${product.id}`}
+/>
         </main>
     );
 }
