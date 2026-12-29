@@ -7,7 +7,7 @@ import SubcategoryBar from "../components/SubcategoryBar";
 import FilterSidebar from "../components/FilterSidebar";
 import ActiveFilters from "../components/ActiveFilters";
 import SortBar from "../components/SortBar";
-import SEO from "../../components/SEO";
+import SEO from "../../../components/SEO";
 import "../styles/ProductListPage.css";
 
 const categoryNames = {

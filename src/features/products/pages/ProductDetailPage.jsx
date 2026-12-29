@@ -8,7 +8,9 @@ import ProductGallery from "../components/ProductGallery";
 import VariantSelector from "../components/VariantSelector";
 import { useWishlist } from "../../wishlist/hooks/useWishlist";
 import { useCart } from "../../cart/hooks/useCart";
-
+import SEO from "../../../components/SEO";
+import StructuredData from "../../../components/StructuredData";
+import { createProductSchema } from "../../../utils/productSchema";
 import "../styles/ProductDetailPage.css";
 
 function ProductDetailPage() {
@@ -142,6 +144,17 @@ const wishlisted = product ? isWishlisted(product.id) : false;
         variant => variant.stock > 0
     );
 
+    const productSchema = minPrice === null
+        ? null
+        : createProductSchema({
+            id: product.id,
+            name: product.name,
+            description: product.description,
+            images: product.images.map(image => image.image),
+            price: minPrice,
+            inStock
+        });
+
     function handleColorChange(color) {
         setSelectedColor(color);
 
@@ -245,7 +258,18 @@ const wishlisted = product ? isWishlisted(product.id) : false;
 
 
     return (
+
         <main className="product-detail">
+
+            <SEO
+                title={product.name}
+                description={
+                    product.description ||
+                    `Shop ${product.name} online at VASTHRAA.`
+                }
+                path={`/products/${product.id}`}
+            />
+            <StructuredData data={productSchema} />
 
             <div className="product-breadcrumb">
                 <Link to="/">Home</Link>
@@ -367,14 +391,7 @@ const wishlisted = product ? isWishlisted(product.id) : false;
                 </section>
 
             </div>
-            <SEO
-  title={product.name}
-  description={
-    product.description ||
-    `Shop ${product.name} online at VASTHRAA.`
-  }
-  path={`/products/${product.id}`}
-/>
+
         </main>
     );
 }
