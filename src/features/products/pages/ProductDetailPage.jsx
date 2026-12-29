@@ -144,16 +144,15 @@ const wishlisted = product ? isWishlisted(product.id) : false;
         variant => variant.stock > 0
     );
 
-    const productSchema = minPrice === null
-        ? null
-        : createProductSchema({
-            id: product.id,
-            name: product.name,
-            description: product.description,
-            images: product.images.map(image => image.image),
-            price: minPrice,
-            inStock
-        });
+   
+const productSchema = createProductSchema({
+    id: product.id,
+    name: product.name,
+    description: product.description,
+    images: product.images.map(image => image.image),
+    variants: product.variants,
+});
+
 
     function handleColorChange(color) {
         setSelectedColor(color);
