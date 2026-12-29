@@ -1,5 +1,5 @@
 
-const SITE_URL = "https://vasthraa.amplify.app";
+const SITE_URL = "https://vasthraa.shop";
 
 export const createProductSchema = ({
     id,

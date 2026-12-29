@@ -1,7 +1,7 @@
 
 import { useEffect } from "react";
 
-const SITE_URL = "https://vasthraa.amplify.app";
+const SITE_URL = "https://vasthraa.shop";
 
 const SEO = ({
   title,
