@@ -110,6 +110,13 @@ body {
     -webkit-font-smoothing: antialiased;
 }
 
+#root {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    min-height: 100svh;
+}
+
 :where(h1, h2, h3, h4, h5, h6, p, figure) { margin: 0; }
 :where(h1, h2, h3, h4, h5, h6) {
     font-weight: 600;

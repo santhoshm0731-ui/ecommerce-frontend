@@ -23,10 +23,6 @@ function SubcategoryBar() {
         async function loadSubcategories() {
             try {
                 const data = await getSubcategories();
-                if (!Array.isArray(data)) {
-                    throw new Error("Subcategory response is not a list");
-                }
-
                 if (!ignore) {
                     setSubcategories(data);
                 }

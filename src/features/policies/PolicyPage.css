@@ -1,0 +1,10 @@
+.policy-page {
+    max-width: 720px;
+    display: grid;
+    gap: var(--space-6);
+    line-height: 1.75;
+    font-size: var(--text-lg);
+}
+
+.policy-page h2 { margin-bottom: var(--space-2); }
+.policy-page .text-action { justify-self: start; }

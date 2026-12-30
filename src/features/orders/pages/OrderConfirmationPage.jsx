@@ -7,6 +7,7 @@ import { getOrder } from "../api/orderApi";
 
 import OrderItem from "../components/OrderItem";
 import OrderStatus from "../components/OrderStatus";
+import ReturnRequest from "../components/ReturnRequest";
 
 import "../styles/Orders.css";
 
@@ -242,6 +243,7 @@ const OrderConfirmationPage = () => {
             {/* Navigation */}
 
             <div className="order-confirmation-actions">
+                <ReturnRequest order={order} />
 
                 <button
                     className="button button--primary orders-primary-btn"

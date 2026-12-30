@@ -1,7 +1,6 @@
-import { Link, NavLink, useSearchParams } from "react-router-dom";
-import { User, Heart, ShoppingBag, Search } from "lucide-react";
-import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link, NavLink, useNavigate, useSearchParams } from "react-router-dom";
+import { User, Heart, ShoppingBag } from "lucide-react";
+import ProductSearch from "../features/products/components/ProductSearch";
 import { useAuth } from "../features/auth/hooks/useAuth";
 import title from "../assets/title.png";
 import { useWishlist } from "../features/wishlist/hooks/useWishlist";
@@ -10,7 +9,6 @@ import "../styles/Navbar.css";
 
 
 function Navbar() {
-    const [search, setSearch] = useState("");
     const navigate = useNavigate();
     const [searchParams] = useSearchParams();
     const selectedCategory = searchParams.get("category");
@@ -22,13 +20,6 @@ function Navbar() {
     const { wishlistCount } = useWishlist();
     const { cartCount } = useCart();
 
-    function handleSearch(e) {
-        e.preventDefault();
-
-        if (search.trim()) {
-            navigate(`/products?search=${encodeURIComponent(search.trim())}`);
-        }
-    }
     async function handleLogout() {
     try {
         await logout();
@@ -71,19 +62,7 @@ function Navbar() {
                     </NavLink>
                 </div>
 
-                <form className="site-navbar__search" role="search" onSubmit={handleSearch}>
-                    <input
-                        type="search"
-                        placeholder="Search the collection"
-                        aria-label="Search products"
-                        value={search}
-                        onChange={(e) => setSearch(e.target.value)}
-                    />
-
-                    <button type="submit" aria-label="Search products">
-                        <Search size={18} aria-hidden="true" />
-                    </button>
-                </form>
+                <ProductSearch />
 
                 <div className="site-navbar__actions">
                     {!loading && (

@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import OrderStatus from "./OrderStatus";
 import OrderItem from "./OrderItem";
+import ReturnRequest from "./ReturnRequest";
 
 const OrderCard = ({ order }) => {
     const items = order.items ?? [];
@@ -88,12 +89,15 @@ const OrderCard = ({ order }) => {
                     {totalQuantity === 1 ? "item" : "items"}
                 </span>
 
-                <Link
-                    to={`/orders/${order.id}`}
-                    className="button orders-secondary-btn"
-                >
-                    View order
-                </Link>
+                <div className="order-card-actions">
+                    <ReturnRequest order={order} />
+                    <Link
+                        to={`/orders/${order.id}`}
+                        className="button orders-secondary-btn"
+                    >
+                        View order
+                    </Link>
+                </div>
 
             </div>
 

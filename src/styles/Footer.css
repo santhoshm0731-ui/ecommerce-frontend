@@ -1,0 +1,98 @@
+.site-footer {
+    margin-top: auto;
+    border-top: var(--hairline);
+    background: var(--bg-editorial);
+    font-size: var(--text-md);
+}
+
+.site-footer__inner {
+    width: min(var(--page-width), 100% - 2 * var(--gutter));
+    margin-inline: auto;
+}
+
+.site-footer__columns {
+    display: grid;
+    grid-template-columns: 1.5fr 0.8fr 0.9fr 1.3fr;
+    align-items: start;
+    gap: var(--layout-gap);
+    padding-block: var(--page-top);
+}
+
+.site-footer__brand {
+    width: min(100%, 226px);
+    mix-blend-mode: multiply;
+}
+
+.site-footer h2 {
+    margin-bottom: var(--space-3);
+    color: var(--accent-primary);
+    font-size: var(--text-sm);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+.site-footer__columns nav,
+.site-footer address {
+    display: grid;
+    justify-items: start;
+    font-style: normal;
+}
+
+.site-footer a,
+.site-footer__support p {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-height: var(--control-compact);
+    overflow-wrap: anywhere;
+}
+
+.site-footer__support svg { color: var(--accent-primary); }
+.site-footer__support p { color: var(--text-secondary); }
+
+.site-footer a:hover {
+    color: var(--accent-hover);
+    text-decoration: underline;
+}
+
+.site-footer__bottom,
+.site-footer__bottom nav {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-6);
+}
+
+.site-footer__bottom {
+    justify-content: space-between;
+    padding-block: var(--space-4);
+    border-top: 1px solid var(--border-control);
+    color: var(--text-secondary);
+    font-size: var(--text-sm);
+}
+
+.site-footer__top {
+    color: var(--accent-primary);
+    font-weight: 550;
+}
+
+@media (max-width: 900px) {
+    .site-footer__columns { grid-template-columns: 1fr 1fr 1.6fr; }
+    .site-footer__brand {
+        grid-column: 1 / -1;
+        justify-self: center;
+        width: 184px;
+    }
+}
+
+@media (max-width: 620px) {
+    .site-footer__columns { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .site-footer__support { grid-column: 1 / -1; }
+    .site-footer__bottom nav {
+        order: -1;
+        width: 100%;
+        justify-content: space-between;
+        column-gap: var(--space-2);
+    }
+    .site-footer a { min-height: var(--control-height); }
+}

@@ -31,9 +31,41 @@
   content="Explore the latest fashion and clothing collections at VASTHRAA."
 />
 
+    <style>
+      .store-opening {
+        position: fixed;
+        inset: 0;
+        display: grid;
+        place-content: center;
+        justify-items: center;
+        gap: 16px;
+        color: #713323;
+        background: #faf9f7;
+        font: 14px system-ui, sans-serif;
+      }
+      .store-opening img { width: 200px; mix-blend-mode: multiply; }
+      .store-opening a {
+        color: inherit;
+        text-decoration: underline;
+        visibility: hidden;
+        animation: show-reload 0s 10s forwards;
+      }
+      @keyframes show-reload { to { visibility: visible; } }
+      @media (prefers-reduced-motion: no-preference) {
+        .store-opening span { animation: opening 1s ease-in-out infinite alternate; }
+        @keyframes opening { to { opacity: .6; } }
+      }
+    </style>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <div class="store-opening" role="status">
+        <img src="/src/assets/title.png" alt="Vasthraa" />
+        <span>Opening the store…</span>
+        <a href="">Reload the store</a>
+        <noscript>Please enable JavaScript to shop at Vasthraa.</noscript>
+      </div>
+    </div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

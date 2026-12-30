@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useMemo } from "react";
 import { SlidersHorizontal } from "lucide-react";
 import { useSearchParams } from "react-router-dom";
 import { getProducts } from "../api/productApi";
@@ -24,47 +24,41 @@ function ProductListPage() {
     const [previous, setPrevious] = useState(null);
     const [searchParams, setSearchParams] = useSearchParams();
     const page = Number(searchParams.get("page")) || 1;
-    const search = searchParams.get("search");
-    const query = searchParams.toString();
+    const search = searchParams.get("search")?.trim();
+    const filters = useMemo(() => ({
+        category: searchParams.get("category"),
+        subcategory: searchParams.get("subcategory"),
+        subcategory_name: searchParams.get("subcategory_name"),
+        min_price: searchParams.get("min_price"),
+        max_price: searchParams.get("max_price"),
+        size: searchParams.get("size"),
+        color: searchParams.get("color"),
+        in_stock: searchParams.get("in_stock"),
+        new_arrivals: searchParams.get("new_arrivals"),
+        ordering: searchParams.get("ordering")
+    }), [searchParams]);
     const visibleProducts = products.filter(product => product.is_active);
 
     useEffect(() => {
-        let ignore = false;
+        const controller = new AbortController();
+        const { signal } = controller;
 
         async function loadProducts() {
             setLoading(true);
             setError(null);
-            const params = new URLSearchParams(query);
-
             try {
-                const data = await getProducts(
-                    Number(params.get("page")) || 1,
-                    params.get("category"),
-                    params.get("search"),
-                    params.get("subcategory"),
-                    params.get("subcategory_name"),
-                    {
-                        min_price: params.get("min_price"),
-                        max_price: params.get("max_price"),
-                        size: params.get("size"),
-                        color: params.get("color"),
-                        in_stock: params.get("in_stock"),
-                        new_arrivals: params.get("new_arrivals"),
-                        ordering: params.get("ordering")
-                    }
-                );
-
-                if (!ignore) {
+                const data = await getProducts({ page, search, ...filters }, signal);
+                if (!signal.aborted) {
                     setProducts(data.results);
                     setNext(data.next);
                     setPrevious(data.previous);
                 }
             } catch (err) {
-                if (!ignore) {
+                if (!signal.aborted) {
                     setError(err.message || "Unable to load products");
                 }
             } finally {
-                if (!ignore) {
+                if (!signal.aborted) {
                     setLoading(false);
                 }
             }
@@ -72,10 +66,8 @@ function ProductListPage() {
 
         loadProducts();
 
-        return () => {
-            ignore = true;
-        };
-    }, [query]);
+        return () => controller.abort();
+    }, [page, search, filters]);
 
     function changePage(newPage) {
         const params = new URLSearchParams(searchParams);
@@ -125,7 +117,7 @@ function ProductListPage() {
                             {visibleProducts.length === 0 ? (
                                 <div className="empty-products">
                                     <h3>No matching products</h3>
-                                    <p>Try changing your filters.</p>
+                                    <p>{search ? "Try another search or change your filters." : "Try changing your filters."}</p>
                                 </div>
                             ) : (
                                 <div className="product-grid">
@@ -133,7 +125,7 @@ function ProductListPage() {
                                         <ProductCard
                                             key={product.id}
                                             product={product}
-                                            filters={searchParams}
+                                            filters={filters}
                                         />
                                     ))}
                                 </div>
@@ -163,7 +155,7 @@ function ProductListPage() {
                 </section>
             </div>
             <SEO
-  title="Shop All Products"
+  title={search ? title : "Shop All Products"}
   description="Explore the latest fashion and clothing collections at VASTHRAA."
   path="/products"
 />

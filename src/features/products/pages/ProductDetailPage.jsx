@@ -4,6 +4,7 @@ import { Heart } from "lucide-react";
 import { useAuth } from "../../auth/hooks/useAuth";
 import { useNavigate, useLocation } from "react-router-dom";
 import { getProductById } from "../api/productApi";
+import { productImage } from "../productSearch";
 import ProductGallery from "../components/ProductGallery";
 import VariantSelector from "../components/VariantSelector";
 import { useWishlist } from "../../wishlist/hooks/useWishlist";
@@ -19,6 +20,7 @@ function ProductDetailPage() {
 
     const navigate = useNavigate();
     const location = useLocation();
+    const requestedColor = new URLSearchParams(location.search).get("color");
     const [product, setProduct] = useState(null);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
@@ -62,6 +64,9 @@ const wishlisted = product ? isWishlisted(product.id) : false;
 
                     const firstVariant =
                         data.variants.find(
+                            variant => variant.is_active && variant.color === requestedColor
+                        ) ||
+                        data.variants.find(
                             variant =>
                                 variant.is_active && variant.stock > 0
                         ) ||
@@ -71,15 +76,7 @@ const wishlisted = product ? isWishlisted(product.id) : false;
 
                     const initialColor = firstVariant?.color || "";
 
-                    const initialImage =
-                        data.images.find(
-                            image =>
-                                normalizeColor(image.alt_text) ===
-                                normalizeColor(initialColor)
-                        ) ||
-                        data.images.find(image => image.is_primary) ||
-                        data.images[0] ||
-                        null;
+                    const initialImage = productImage(data, initialColor);
 
                     setSelectedColor(initialColor);
                     setSelectedSize("");
@@ -101,7 +98,7 @@ const wishlisted = product ? isWishlisted(product.id) : false;
         return () => {
             ignore = true;
         };
-    }, [id]);
+    }, [id, requestedColor]);
 
     if (loading) {
         return <p className="detail-status">Loading product...</p>;
@@ -157,18 +154,7 @@ const productSchema = createProductSchema({
     function handleColorChange(color) {
         setSelectedColor(color);
 
-        const matchingImage = product.images.find(
-            image =>
-                normalizeColor(image.alt_text) ===
-                normalizeColor(color)
-        );
-
-        setSelectedImage(
-            matchingImage ||
-            product.images.find(image => image.is_primary) ||
-            product.images[0] ||
-            null
-        );
+        setSelectedImage(productImage(product, color));
 
         const availableVariant = variants.find(
             variant =>

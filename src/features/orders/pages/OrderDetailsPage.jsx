@@ -11,6 +11,7 @@ import OrderItem from "../components/OrderItem";
 import OrderStatus from "../components/OrderStatus";
 import OrderTimeline from "../components/OrderTimeline";
 import CancelOrderModal from "../components/CancelOrderModal";
+import ReturnRequest from "../components/ReturnRequest";
 import useCancelOrder from "../hooks/useCancelOrder";
 import "../styles/Orders.css";
 
@@ -470,6 +471,7 @@ const canCancelOrder =
                         <h2>Order actions</h2>
 
                         <div className="order-details-actions">
+                            <ReturnRequest order={order} />
                             {order.payment_status === "REFUND_INITIATED" && (
                                 <button
                                     type="button"

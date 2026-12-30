@@ -1,20 +1,15 @@
 import { Link } from "react-router-dom";
 import { ArrowUpRight } from "lucide-react";
+import { homeCategories } from "../categories";
 
 function CategorySection() {
-    const categories = [
-        { id: 2, name: "Men", image: "/images/men.png" },
-        { id: 4, name: "Women", image: "/images/women.png" },
-        { id: 3, name: "Kids", image: "/images/kids.png" }
-    ];
-
     return (
         <section className="home-categories" id="home-categories">
             <div className="home-section-heading">
                 <h2>Shop by category</h2>
             </div>
             <div className="home-category-grid">
-                {categories.map((category) => (
+                {homeCategories.map((category) => (
                     <Link
                         key={category.id}
                         to={`/products?category=${category.id}`}

@@ -1,5 +1,8 @@
 import { BrowserRouter, Route, Routes } from "react-router-dom";
-import Navbar from "../components/Navbar"
+import Navbar from "../components/Navbar";
+import Footer from "../components/Footer";
+import PolicyPage from "../features/policies/PolicyPage";
+import { policies } from "../features/policies/policies";
 import CartPage from "../features/cart/pages/CartPage";
 import LoginPage from "../features/auth/pages/LoginPage";
 import ProductListPage from "../features/products/pages/ProductListPage";
@@ -33,6 +36,9 @@ function App() {
                             <Route path="/products/:id" element={<ProductDetailPage />} />
                             <Route path="/login" element={<LoginPage />} />
                             <Route path="/register" element={<RegisterPage />} />
+                            {policies.map(policy => (
+                                <Route key={policy.path} path={policy.path} element={<PolicyPage policy={policy} />} />
+                            ))}
 
                             {/* Protected routes */}
                             <Route element={<ProtectedRoute />}>
@@ -46,6 +52,7 @@ function App() {
                            </Route>
                             <Route path="*" element={<HomePage />} />
                         </Routes>
+                        <Footer />
                     </CartProvider>
                 </WishlistProvider>
             </AuthProvider>
