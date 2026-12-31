@@ -64,7 +64,7 @@ function AdminDashboardPage() {
                     <h1>Good day, {new Date().getHours() < 12 ? "let’s get started" : "here’s your overview"}</h1>
                     <p className="admin-page-heading__sub">A clear view of your catalog and recent orders.</p>
                 </div>
-                <Link className="admin-button admin-button--primary" to="/admin/products">Manage products <ArrowRight size={16} /></Link>
+                <Link className="admin-button admin-button--primary" to="/adminsanthosh/products">Manage products <ArrowRight size={16} /></Link>
             </div>
 
             <section className="admin-stat-grid" aria-label="Store statistics">
@@ -79,7 +79,7 @@ function AdminDashboardPage() {
             <section className="admin-panel">
                 <div className="admin-panel__heading">
                     <div><p className="admin-eyebrow">LATEST ACTIVITY</p><h2>Recent orders</h2></div>
-                    <Link className="admin-link" to="/admin/orders">View all orders <ArrowRight size={15} /></Link>
+                    <Link className="admin-link" to="/adminsanthosh/orders">View all orders <ArrowRight size={15} /></Link>
                 </div>
                 {recentOrders.length ? (
                     <div className="admin-table-wrap">
@@ -87,7 +87,7 @@ function AdminDashboardPage() {
                             <thead><tr><th>Order</th><th>Customer</th><th>Date</th><th>Total</th><th>Status</th></tr></thead>
                             <tbody>{recentOrders.map(order => (
                                 <tr key={order.id}>
-                                    <td><Link className="admin-table__primary" to="/admin/orders">#{order.order_number}</Link></td>
+                                    <td><Link className="admin-table__primary" to="/adminsanthosh/orders">#{order.order_number}</Link></td>
                                     <td>{order.customer_email || order.customer_name || `Customer ${order.customer}`}</td>
                                     <td>{new Date(order.created_at).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" })}</td>
                                     <td>{money(order.total_amount)}</td>

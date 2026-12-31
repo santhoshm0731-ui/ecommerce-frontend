@@ -4,9 +4,9 @@ import { useAuth } from "../../auth/hooks/useAuth";
 import "../styles/Admin.css";
 
 const navigation = [
-    { to: "/admin", label: "Overview", icon: LayoutDashboard, end: true },
-    { to: "/admin/products", label: "Products", icon: Boxes },
-    { to: "/admin/orders", label: "Orders", icon: PackageCheck }
+    { to: "/adminsanthosh", label: "Overview", icon: LayoutDashboard, end: true },
+    { to: "/adminsanthosh/products", label: "Products", icon: Boxes },
+    { to: "/adminsanthosh/orders", label: "Orders", icon: PackageCheck }
 ];
 
 function AdminLayout() {
@@ -25,7 +25,7 @@ function AdminLayout() {
     return (
         <div className="admin-shell">
             <aside className="admin-sidebar">
-                <a className="admin-brand" href="/admin" aria-label="Vasthraa admin home">
+                <a className="admin-brand" href="/adminsanthosh" aria-label="Vasthraa admin home">
                     <span className="admin-brand__mark">V</span>
                     <span>VASTHRAA <small>STUDIO / ADMIN</small></span>
                 </a>

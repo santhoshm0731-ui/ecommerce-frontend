@@ -27,7 +27,7 @@ import AdminProductsPage from "../features/admin/pages/AdminProductsPage";
 
 function AppRoutes() {
     const { pathname } = useLocation();
-    const isAdminPage = pathname.startsWith("/admin");
+    const isAdminPage = pathname.startsWith("/adminsanthosh");
 
     return (
         <>
@@ -44,12 +44,12 @@ function AppRoutes() {
                 ))}
 
                 {/* Store-management routes; the backend verifies staff access. */}
-                <Route path="/admin" element={<AdminRoute />}>
+                <Route path="/adminsanthosh" element={<AdminRoute />}>
                     <Route element={<AdminLayout />}>
                         <Route index element={<AdminDashboardPage />} />
                         <Route path="products" element={<AdminProductsPage />} />
                         <Route path="orders" element={<AdminOrdersPage />} />
-                        <Route path="*" element={<Navigate to="/admin" replace />} />
+                        <Route path="*" element={<Navigate to="/adminsanthosh" replace />} />
                     </Route>
                 </Route>
 
