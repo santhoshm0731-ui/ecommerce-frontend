@@ -34,6 +34,28 @@ export async function deleteAdminProduct(productId) {
     await api.delete(`/api/products/${productId}/`);
 }
 
+export async function saveAdminVariant(variant, variantId) {
+    const response = variantId
+        ? await api.patch(`/api/products/variants/${variantId}/`, variant)
+        : await api.post("/api/products/variants/", variant);
+    return response.data;
+}
+
+export async function deleteAdminVariant(variantId) {
+    await api.delete(`/api/products/variants/${variantId}/`);
+}
+
+export async function saveAdminProductImage(image, imageId) {
+    const response = imageId
+        ? await api.patch(`/api/products/images/${imageId}/`, image)
+        : await api.post("/api/products/images/", image);
+    return response.data;
+}
+
+export async function deleteAdminProductImage(imageId) {
+    await api.delete(`/api/products/images/${imageId}/`);
+}
+
 export async function getAdminOrders() {
     const response = await api.get("/api/auth/orders/admin/");
     return response.data.results ?? response.data;
@@ -41,6 +63,20 @@ export async function getAdminOrders() {
 
 export async function updateAdminOrderStatus(orderId, status) {
     const response = await api.patch(`/api/auth/orders/admin/${orderId}/`, { status });
+    return response.data;
+}
+
+export async function getAdminUsers({ search = "" } = {}) {
+    const response = await api.get("/api/auth/admin/users/", {
+        params: { search: search || undefined }
+    });
+    return response.data;
+}
+
+export async function updateAdminUserStatus(userId, isActive) {
+    const response = await api.patch(`/api/auth/admin/users/${userId}/`, {
+        is_active: isActive
+    });
     return response.data;
 }
 

@@ -1,12 +1,13 @@
 import { NavLink, Outlet } from "react-router-dom";
-import { ArrowUpRight, Boxes, LayoutDashboard, PackageCheck } from "lucide-react";
+import { ArrowUpRight, Boxes, LayoutDashboard, PackageCheck, UsersRound } from "lucide-react";
 import { useAuth } from "../../auth/hooks/useAuth";
 import "../styles/Admin.css";
 
 const navigation = [
     { to: "/adminsanthosh", label: "Overview", icon: LayoutDashboard, end: true },
     { to: "/adminsanthosh/products", label: "Products", icon: Boxes },
-    { to: "/adminsanthosh/orders", label: "Orders", icon: PackageCheck }
+    { to: "/adminsanthosh/orders", label: "Orders", icon: PackageCheck },
+    { to: "/adminsanthosh/users", label: "Users", icon: UsersRound }
 ];
 
 function AdminLayout() {

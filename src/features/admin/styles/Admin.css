@@ -91,6 +91,16 @@
 .admin-icon-button:hover { border-color: var(--admin-border); background: #f8f6f3; color: var(--admin-accent); }
 .admin-icon-button--danger:hover { border-color: #efd5cf; background: #fbefec; color: #a0352c; }
 .admin-product-form { padding-bottom: 20px; }
+.admin-product-management { padding-bottom: 20px; }
+.admin-management-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; padding: 18px; }
+.admin-section-title { margin: 0 0 12px; color: var(--admin-ink); font-size: 13px; font-weight: 600; }
+.admin-form--compact { gap: 11px; padding: 16px 0 0; }
+.admin-image-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 10px; }
+.admin-image-card { display: grid; min-width: 0; gap: 8px; padding: 9px; border: 1px solid var(--admin-border); border-radius: 7px; }
+.admin-image-card > img { width: 100%; height: 145px; border-radius: 4px; background: #f7f6f3; object-fit: cover; }
+.admin-image-card > div:nth-child(2) { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+.admin-image-card strong { overflow: hidden; color: var(--admin-ink); font-size: 10px; font-weight: 550; text-overflow: ellipsis; white-space: nowrap; }
+.admin-image-card .admin-row-actions { align-items: center; justify-content: space-between; }
 .admin-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 15px; padding: 20px 22px 0; }
 .admin-form > label:not(.admin-checkbox) { display: grid; gap: 6px; color: #605c55; font-size: 11px; font-weight: 550; }
 .admin-form input:not([type="checkbox"]), .admin-form select, .admin-form textarea { width: 100%; min-height: 38px; padding: 8px 10px; border: 1px solid #e4dfd8; border-radius: 5px; background: #fff; color: var(--admin-ink); font: inherit; font-size: 12px; }
@@ -115,6 +125,7 @@
     .admin-navigation__link { min-height: 38px; flex: 0 0 auto; gap: 7px; padding: 0 10px; font-size: 11px; }
     .admin-topbar { height: 54px; padding: 0 16px; }
     .admin-content { padding: 26px 16px 40px; }
+    .admin-management-grid { grid-template-columns: 1fr; }
 }
 @media (max-width: 540px) {
     .admin-page-heading { align-items: start; flex-direction: column; }
@@ -125,6 +136,7 @@
     .admin-search { width: 100%; }
     .admin-toolbar__count { align-self: center; }
     .admin-form { grid-template-columns: 1fr; padding: 16px; }
+    .admin-form--compact { padding: 16px 0 0; }
     .admin-form__wide { grid-column: auto; }
     .admin-panel__heading { padding: 16px; }
     .admin-topbar__context { display: none; }

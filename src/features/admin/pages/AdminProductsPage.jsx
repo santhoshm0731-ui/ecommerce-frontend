@@ -7,6 +7,7 @@ import {
     getAdminProducts,
     saveAdminProduct
 } from "../api/adminApi";
+import AdminProductManagementPanel from "../components/AdminProductManagementPanel";
 
 const emptyProduct = { name: "", description: "", subcategory: "", is_active: false };
 
@@ -20,6 +21,7 @@ function AdminProductsPage() {
     const [search, setSearch] = useState("");
     const [form, setForm] = useState(emptyProduct);
     const [editingId, setEditingId] = useState(null);
+    const [managingProductId, setManagingProductId] = useState(null);
     const [formOpen, setFormOpen] = useState(false);
     const [loading, setLoading] = useState(true);
     const [saving, setSaving] = useState(false);
@@ -107,6 +109,7 @@ function AdminProductsPage() {
         try {
             await deleteAdminProduct(product.id);
             setProducts(current => current.filter(item => item.id !== product.id));
+            if (managingProductId === product.id) setManagingProductId(null);
             setCount(current => Math.max(0, current - 1));
             setNotice(`${product.name} was deleted.`);
         } catch (requestError) {
@@ -166,7 +169,7 @@ function AdminProductsPage() {
                                         <td>{product.variants?.length ?? 0}</td>
                                         <td><span className={`admin-status ${product.is_active ? "admin-status--delivered" : "admin-status--cancelled"}`}>{product.is_active ? "Active" : "Hidden"}</span></td>
                                         <td>{product.updated_at ? new Date(product.updated_at).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" }) : "—"}</td>
-                                        <td><div className="admin-row-actions"><button className="admin-icon-button" aria-label={`Edit ${product.name}`} onClick={() => startEdit(product)}><Pencil size={16} /></button><button className="admin-icon-button admin-icon-button--danger" aria-label={`Delete ${product.name}`} onClick={() => handleDelete(product)}><Trash2 size={16} /></button></div></td>
+                                        <td><div className="admin-row-actions"><button className="admin-button admin-button--small" aria-pressed={managingProductId === product.id} onClick={() => setManagingProductId(current => current === product.id ? null : product.id)}>Variants &amp; images</button><button className="admin-icon-button" aria-label={`Edit ${product.name}`} onClick={() => startEdit(product)}><Pencil size={16} /></button><button className="admin-icon-button admin-icon-button--danger" aria-label={`Delete ${product.name}`} onClick={() => handleDelete(product)}><Trash2 size={16} /></button></div></td>
                                     </tr>
                                 );
                             })}</tbody>
@@ -183,6 +186,14 @@ function AdminProductsPage() {
                     </div>
                 )}
             </section>
+            {products.find(product => product.id === managingProductId) && (
+                <AdminProductManagementPanel
+                    product={products.find(product => product.id === managingProductId)}
+                    onProductChange={updatedProduct => setProducts(current =>
+                        current.map(product => product.id === updatedProduct.id ? updatedProduct : product)
+                    )}
+                />
+            )}
         </main>
     );
 }

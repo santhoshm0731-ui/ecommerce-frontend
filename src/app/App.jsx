@@ -24,6 +24,7 @@ import AdminLayout from "../features/admin/layouts/AdminLayout";
 import AdminDashboardPage from "../features/admin/pages/AdminDashboardPage";
 import AdminOrdersPage from "../features/admin/pages/AdminOrdersPage";
 import AdminProductsPage from "../features/admin/pages/AdminProductsPage";
+import AdminUsersPage from "../features/admin/pages/AdminUsersPage";
 
 function AppRoutes() {
     const { pathname } = useLocation();
@@ -49,6 +50,7 @@ function AppRoutes() {
                         <Route index element={<AdminDashboardPage />} />
                         <Route path="products" element={<AdminProductsPage />} />
                         <Route path="orders" element={<AdminOrdersPage />} />
+                        <Route path="users" element={<AdminUsersPage />} />
                         <Route path="*" element={<Navigate to="/adminsanthosh" replace />} />
                     </Route>
                 </Route>
