@@ -1,8 +1,9 @@
 import { Navigate, Outlet, useLocation } from "react-router-dom";
 import { useAuth } from "../../features/auth/hooks/useAuth";
+import LoadError from "../../components/LoadError";
 
 function ProtectedRoute() {
-    const { isAuthenticated, loading, sessionError } = useAuth();
+    const { isAuthenticated, loading, sessionError, retrySession } = useAuth();
     const location = useLocation();
 
     if (loading) {
@@ -10,7 +11,11 @@ function ProtectedRoute() {
     }
 
     if (sessionError && !isAuthenticated) {
-        return <p>Unable to verify session. Please reload.</p>;
+        return (
+            <main>
+                <LoadError error={sessionError} title="We couldn’t verify your session" onRetry={retrySession} />
+            </main>
+        );
     }
 
     if (!isAuthenticated) {

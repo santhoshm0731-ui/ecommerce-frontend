@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { getSubcategories } from "../api/subcategoryApi";
 import StylePicker from "./StylePicker";
+import LoadError from "../../../components/LoadError";
 
 const categories = [
     { id: null, name: "All" },
@@ -10,9 +11,10 @@ const categories = [
     { id: "3", name: "Kids" }
 ];
 
-function SubcategoryBar() {
+function SubcategoryBar({ showError }) {
     const [subcategories, setSubcategories] = useState([]);
     const [error, setError] = useState(null);
+    const [attempt, setAttempt] = useState(0);
     const [searchParams, setSearchParams] = useSearchParams();
 
     const category = searchParams.get("category");
@@ -31,7 +33,7 @@ function SubcategoryBar() {
                 }
             } catch (err) {
                 if (!ignore) {
-                    setError(err.message || "Unable to load subcategories");
+                    setError(err);
                 }
             }
         }
@@ -41,7 +43,7 @@ function SubcategoryBar() {
         return () => {
             ignore = true;
         };
-    }, []);
+    }, [attempt]);
 
     const filteredSubcategories = [
         ...new Set(
@@ -138,7 +140,17 @@ function SubcategoryBar() {
                 )}
             </div>
 
-            {error && <p className="subcategory-error" role="alert">{error}</p>}
+            {showError && error && (
+                <LoadError
+                    compact
+                    error={error}
+                    title="We couldn’t load the style filters"
+                    onRetry={() => {
+                        setError(null);
+                        setAttempt(value => value + 1);
+                    }}
+                />
+            )}
         </div>
     );
 }

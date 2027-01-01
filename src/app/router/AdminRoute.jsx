@@ -1,10 +1,11 @@
 import { useEffect, useState } from "react";
 import { Navigate, Outlet, useLocation } from "react-router-dom";
 import { useAuth } from "../../features/auth/hooks/useAuth";
+import LoadError from "../../components/LoadError";
 import { checkAdminAccess, getAdminErrorMessage } from "../../features/admin/api/adminApi";
 
 function AdminRoute() {
-    const { isAuthenticated, loading, sessionError } = useAuth();
+    const { isAuthenticated, loading, sessionError, retrySession } = useAuth();
     const location = useLocation();
     const [access, setAccess] = useState("checking");
     const [error, setError] = useState("");
@@ -35,7 +36,11 @@ function AdminRoute() {
 
     if (loading) return <main className="admin-state">Checking your session…</main>;
     if (sessionError && !isAuthenticated) {
-        return <main className="admin-state" role="alert">Unable to verify your session. Reload and try again.</main>;
+        return (
+            <main className="admin-state">
+                <LoadError error={sessionError} title="We couldn’t verify your session" onRetry={retrySession} />
+            </main>
+        );
     }
     if (!isAuthenticated) {
         return <Navigate to="/login" state={{ from: location }} replace />;

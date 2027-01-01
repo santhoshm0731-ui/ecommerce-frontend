@@ -11,6 +11,7 @@ import VariantSelector from "../components/VariantSelector";
 import { useWishlist } from "../../wishlist/hooks/useWishlist";
 import { useCart } from "../../cart/hooks/useCart";
 import SEO from "../../../components/SEO";
+import LoadError from "../../../components/LoadError";
 import StructuredData from "../../../components/StructuredData";
 import { createProductSchema } from "../../../utils/productSchema";
 import "../styles/ProductDetailPage.css";
@@ -25,6 +26,7 @@ function ProductDetailPage() {
     const [product, setProduct] = useState(null);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
+    const [attempt, setAttempt] = useState(0);
 
     const [selectedColor, setSelectedColor] = useState("");
     const [selectedSize, setSelectedSize] = useState("");
@@ -84,9 +86,9 @@ const wishlisted = product ? isWishlisted(product.id) : false;
                     setSelectedSize("");
                     setSelectedImage(initialImage);
                 }
-            } catch {
+            } catch (err) {
                 if (!ignore) {
-                    setError("Unable to load product");
+                    setError(err);
                 }
             } finally {
                 if (!ignore) {
@@ -100,16 +102,27 @@ const wishlisted = product ? isWishlisted(product.id) : false;
         return () => {
             ignore = true;
         };
-    }, [id, requestedColor]);
+    }, [id, requestedColor, attempt]);
 
     if (loading) {
         return <p className="detail-status">Loading product...</p>;
     }
 
-    if (error || !product || !product.is_active) {
+    if (error && error.response?.status !== 404) {
+        return (
+            <main>
+                <LoadError error={error} title="We couldn’t load this product"
+                    onRetry={() => setAttempt(value => value + 1)}>
+                    <Link to="/products" className="button">Continue shopping</Link>
+                </LoadError>
+            </main>
+        );
+    }
+
+    if (!product?.is_active) {
         return (
             <div className="detail-status">
-                <h2>{error || "Product unavailable"}</h2>
+                <h2>Product unavailable</h2>
                 <Link to="/products">Continue shopping</Link>
             </div>
         );

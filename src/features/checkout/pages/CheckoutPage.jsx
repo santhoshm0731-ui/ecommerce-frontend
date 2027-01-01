@@ -12,6 +12,7 @@ import OrderReview from "../components/OrderReview";
 import PaymentMethod from "../components/PaymentMethod";
 import CheckoutSummary from "../components/CheckoutSummary";
 import PendingCheckout from "../components/PendingCheckout";
+import LoadError from "../../../components/LoadError";
 
 import "../styles/Checkout.css";
 
@@ -24,6 +25,7 @@ const CheckoutPage = () => {
         cartTotal,
         loading: cartLoading,
         error: cartError,
+        retryCart,
     } = useCart();
 
     const {
@@ -44,7 +46,8 @@ const CheckoutPage = () => {
 
     const [loading, setLoading] = useState(true);
     const [recovering, setRecovering] = useState(true);
-    const [error, setError] = useState("");
+    const [error, setError] = useState(null);
+    const [addressAttempt, setAddressAttempt] = useState(0);
 
     const [checkoutSnapshot, setCheckoutSnapshot] = useState(null);
 
@@ -58,7 +61,7 @@ const CheckoutPage = () => {
         const loadAddresses = async () => {
             try {
                 setLoading(true);
-                setError("");
+                setError(null);
 
                 const data = await getAddresses();
 
@@ -78,9 +81,9 @@ const CheckoutPage = () => {
                     null
                 );
 
-            } catch {
+            } catch (err) {
                 if (active) {
-                    setError("Unable to load your addresses.");
+                    setError(err);
                 }
 
             } finally {
@@ -95,7 +98,7 @@ const CheckoutPage = () => {
         return () => {
             active = false;
         };
-    }, []);
+    }, [addressAttempt]);
 
     // Recover existing checkout on page load
 
@@ -338,9 +341,16 @@ const CheckoutPage = () => {
         !checkoutProcessing
     ) {
         return (
-            <div className="checkout-message checkout-error">
-                {error || cartError}
-            </div>
+            <main>
+                <LoadError
+                    error={error || cartError}
+                    title="We couldn’t load checkout"
+                    onRetry={() => {
+                        if (cartError) retryCart();
+                        if (error) setAddressAttempt(value => value + 1);
+                    }}
+                />
+            </main>
         );
     }
 

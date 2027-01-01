@@ -7,6 +7,7 @@ import { getOrder } from "../api/orderApi";
 
 import OrderItem from "../components/OrderItem";
 import OrderStatus from "../components/OrderStatus";
+import LoadError from "../../../components/LoadError";
 import ReturnRequest from "../components/ReturnRequest";
 
 import "../styles/Orders.css";
@@ -17,7 +18,8 @@ const OrderConfirmationPage = () => {
 
     const [order, setOrder] = useState(null);
     const [loading, setLoading] = useState(true);
-    const [error, setError] = useState("");
+    const [error, setError] = useState(null);
+    const [attempt, setAttempt] = useState(0);
 
     useEffect(() => {
         let active = true;
@@ -25,7 +27,7 @@ const OrderConfirmationPage = () => {
         const loadOrder = async () => {
             try {
                 setLoading(true);
-                setError("");
+                setError(null);
                 setOrder(null);
 
                 const data = await getOrder(orderId);
@@ -34,9 +36,9 @@ const OrderConfirmationPage = () => {
                     setOrder(data);
                 }
 
-            } catch {
+            } catch (err) {
                 if (active) {
-                    setError("Unable to retrieve your order details.");
+                    setError(err);
                 }
 
             } finally {
@@ -51,7 +53,7 @@ const OrderConfirmationPage = () => {
         return () => {
             active = false;
         };
-    }, [orderId]);
+    }, [orderId, attempt]);
 
     const formatPrice = (amount) =>
         Number(amount).toLocaleString("en-IN", {
@@ -76,20 +78,14 @@ const OrderConfirmationPage = () => {
 
     if (error || !order) {
         return (
-            <div className="orders-message">
-
-                <h2>Unable to load order</h2>
-
-                <p>{error || "Order not found."}</p>
-
-                <button
-                    className="button button--primary orders-primary-btn"
-                    onClick={() => navigate("/orders")}
-                >
-                    My orders
-                </button>
-
-            </div>
+            <main>
+                <LoadError error={error} title="We couldn’t load your order confirmation"
+                    onRetry={() => setAttempt(value => value + 1)}>
+                    <button type="button" className="button" onClick={() => navigate("/orders")}>
+                        My orders
+                    </button>
+                </LoadError>
+            </main>
         );
     }
 

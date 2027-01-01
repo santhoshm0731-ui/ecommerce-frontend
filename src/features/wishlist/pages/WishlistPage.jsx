@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { Heart } from "lucide-react";
 import { useWishlist } from "../hooks/useWishlist";
 import WishlistCard from "../components/WishlistCard";
+import LoadError from "../../../components/LoadError";
 import "../styles/Wishlist.css";
 
 function WishlistPage() {
@@ -10,6 +11,7 @@ function WishlistPage() {
         items,
         loading,
         error,
+        retryWishlist,
         processing,
         toggleWishlist
     } = useWishlist();
@@ -34,14 +36,14 @@ function WishlistPage() {
                 <p>Your favourite styles, saved for later.</p>
             </header>
 
-            {removeError && (
+            {!error && removeError && (
                 <p className="wishlist-error">{removeError}</p>
             )}
 
             {loading ? (
                 <p>Loading wishlist...</p>
             ) : error ? (
-                <p className="wishlist-error">{error}</p>
+                <LoadError error={error} title="We couldn’t load your wishlist" onRetry={retryWishlist} />
             ) : items.length === 0 ? (
                 <div className="wishlist-empty">
                     <Heart size={55} strokeWidth={1} />

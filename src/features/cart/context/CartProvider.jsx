@@ -18,7 +18,8 @@ function CartProvider({ children }) {
     const [items, setItems] = useState([]);
     const [loading, setLoading] = useState(true);
     const [processing, setProcessing] = useState(false);
-    const [error, setError] = useState("");
+    const [error, setError] = useState(null);
+    const [attempt, setAttempt] = useState(0);
 
     useEffect(() => {
         let ignore = false;
@@ -27,7 +28,7 @@ function CartProvider({ children }) {
             if (ignore) return;
             setCart(null);
             setItems([]);
-            setError("");
+            setError(null);
         });
 
         if (!isAuthenticated) {
@@ -61,9 +62,9 @@ function CartProvider({ children }) {
                     setCart(currentCart);
                     setItems(itemsData.results ?? itemsData);
                 }
-            } catch {
+            } catch (err) {
                 if (!ignore) {
-                    setError("Unable to initialize cart.");
+                    setError(err);
                 }
             } finally {
                 if (!ignore) {
@@ -77,7 +78,7 @@ function CartProvider({ children }) {
         return () => {
             ignore = true;
         };
-    }, [isAuthenticated, user?.email]);
+    }, [isAuthenticated, user?.email, attempt]);
 
     async function reloadCartItems() {
         const data = await getCartItems();
@@ -141,6 +142,7 @@ function CartProvider({ children }) {
                 loading,
                 processing,
                 error,
+                retryCart: () => setAttempt(value => value + 1),
                 cartCount,
                 cartTotal,
                 addItem,

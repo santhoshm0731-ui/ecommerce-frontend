@@ -17,6 +17,12 @@ function WishlistProvider({ children }) {
         error: ""
     });
     const [processing, setProcessing] = useState(false);
+    const [attempt, setAttempt] = useState(0);
+
+    function retryWishlist() {
+        setWishlistState({ owner: null, items: [], error: "" });
+        setAttempt(value => value + 1);
+    }
     const ownsWishlist = isAuthenticated && wishlistState.owner === user;
     const items = ownsWishlist ? wishlistState.items : [];
     const loading = isAuthenticated && !ownsWishlist;
@@ -45,12 +51,12 @@ function WishlistProvider({ children }) {
                         error: ""
                     });
                 }
-            } catch {
+            } catch (err) {
                 if (!ignore) {
                     setWishlistState({
                         owner: user,
                         items: [],
-                        error: "Unable to load wishlist."
+                        error: err
                     });
                 }
             }
@@ -61,7 +67,7 @@ function WishlistProvider({ children }) {
         return () => {
             ignore = true;
         };
-    }, [isAuthenticated, user]);
+    }, [isAuthenticated, user, attempt]);
 
     function getProductId(item) {
         return item.product && typeof item.product === "object"
@@ -117,6 +123,7 @@ function WishlistProvider({ children }) {
                 items,
                 loading,
                 error,
+                retryWishlist,
                 processing,
                 isWishlisted,
                 toggleWishlist,

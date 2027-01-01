@@ -178,7 +178,7 @@
     color: var(--text-secondary);
     font-size: var(--text-md);
 }
-.out-of-stock, .wishlist-unavailable, .subcategory-error, .product-list__status[role="alert"] {
+.out-of-stock, .wishlist-unavailable {
     color: var(--danger);
     font-size: var(--text-sm);
 }

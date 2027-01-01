@@ -7,6 +7,7 @@ import {
 } from "../api/addressApi";
 import AddressCard from "./AddressCard";
 import AddressForm from "./AddressForm";
+import LoadError from "../../../components/LoadError";
 
 function AddressList() {
     const [addresses, setAddresses] = useState([]);
@@ -16,30 +17,8 @@ function AddressList() {
     const [editingAddress, setEditingAddress] = useState(null);
     const [processingId, setProcessingId] = useState(null);
 
-    async function loadAddresses() {
-        let ignore = false;
-
-        try {
-            setLoading(true);
-            setError("");
-            const data = await getAddresses();
-            if (!ignore) {
-                setAddresses(data);
-            }
-        } catch {
-            if (!ignore) {
-                setError("Unable to load addresses.");
-            }
-        } finally {
-            if (!ignore) {
-                setLoading(false);
-            }
-        }
-
-        return () => {
-            ignore = true;
-        };
-    }
+    const [loadError, setLoadError] = useState(null);
+    const [attempt, setAttempt] = useState(0);
 
     async function reloadAddresses() {
     const data = await getAddresses();
@@ -87,13 +66,14 @@ async function handleSetDefault(addressId) {
             try {
                 setLoading(true);
                 setError("");
+                setLoadError(null);
                 const data = await getAddresses();
                 if (!ignore) {
                     setAddresses(data);
                 }
-            } catch {
+            } catch (err) {
                 if (!ignore) {
-                    setError("Unable to load addresses.");
+                    setLoadError(err);
                 }
             } finally {
                 if (!ignore) {
@@ -107,12 +87,12 @@ async function handleSetDefault(addressId) {
         return () => {
             ignore = true;
         };
-    }, []);
+    }, [attempt]);
 
-    async function handleSaved() {
+    function handleSaved() {
         setShowForm(false);
         setEditingAddress(null);
-        await loadAddresses();
+        setAttempt(value => value + 1);
     }
 
    
@@ -163,6 +143,9 @@ async function handleSetDefault(addressId) {
 
             {loading ? (
                 <p>Loading addresses...</p>
+            ) : loadError ? (
+                <LoadError compact error={loadError} title="We couldn’t load your addresses"
+                    onRetry={() => setAttempt(value => value + 1)} />
             ) : error ? (
                 <p className="profile-error">{error}</p>
             ) : addresses.length === 0 ? (

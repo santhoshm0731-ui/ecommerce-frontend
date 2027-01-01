@@ -172,8 +172,7 @@ const useRazorpay = () => {
                 checkoutSessionId,
                 message:
                     error.response?.data?.message ||
-                    error.message ||
-                    "Unable to initiate payment.",
+                    "We couldn’t open the payment window. Check your connection and try again.",
             };
 
         } finally {

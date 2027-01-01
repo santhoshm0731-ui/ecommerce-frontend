@@ -5,6 +5,7 @@ import { useNavigate } from "react-router-dom";
 import { useCart } from "../hooks/useCart";
 import CartItem from "../components/CartItem";
 import CartSummary from "../components/CartSummary";
+import LoadError from "../../../components/LoadError";
 
 import "../styles/Cart.css";
 
@@ -14,6 +15,7 @@ function CartPage() {
     loading,
     processing,
     error,
+    retryCart,
     cartCount,
     cartTotal,
     updateQuantity,
@@ -72,19 +74,7 @@ const handleCheckout = () => {
   if (error) {
     return (
       <main className="cart-page">
-        <div className="cart-error-state">
-          <h2>Unable to load your bag</h2>
-
-          <p>{error}</p>
-
-          <button
-            className="button button--primary"
-            type="button"
-            onClick={() => window.location.reload()}
-          >
-            Try again
-          </button>
-        </div>
+        <LoadError error={error} title="We couldn’t load your bag" onRetry={retryCart} />
       </main>
     );
   }

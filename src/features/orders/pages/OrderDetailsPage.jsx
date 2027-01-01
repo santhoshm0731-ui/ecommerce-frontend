@@ -10,6 +10,7 @@ import { checkRefundStatus, getOrder } from "../api/orderApi";
 import OrderItem from "../components/OrderItem";
 import OrderStatus from "../components/OrderStatus";
 import OrderTimeline from "../components/OrderTimeline";
+import LoadError from "../../../components/LoadError";
 import CancelOrderModal from "../components/CancelOrderModal";
 import ReturnRequest from "../components/ReturnRequest";
 import useCancelOrder from "../hooks/useCancelOrder";
@@ -20,7 +21,7 @@ const OrderDetailsPage = () => {
 
     const [order, setOrder] = useState(null);
     const [loading, setLoading] = useState(true);
-    const [error, setError] = useState("");
+    const [error, setError] = useState(null);
     const [reloadKey, setReloadKey] = useState(0);
     const [checkingRefund, setCheckingRefund] = useState(false);
     const [refundMessage, setRefundMessage] = useState("");
@@ -152,7 +153,7 @@ const handleCancelOrder = async () => {
         const loadOrder = async () => {
             try {
                 setLoading(true);
-                setError("");
+                setError(null);
                 setOrder(null);
                 setRefundMessage("");
 
@@ -163,11 +164,9 @@ const handleCancelOrder = async () => {
                     setCancellationUncertain(false);
                     setActionMessage("");
                 }
-            } catch {
+            } catch (err) {
                 if (active) {
-                    setError(
-                        "Unable to retrieve your order details."
-                    );
+                    setError(err);
                 }
 
             } finally {
@@ -207,29 +206,12 @@ const handleCancelOrder = async () => {
 
     if (error || !order) {
         return (
-            <div className="orders-message">
-
-                <h2>Unable to load order</h2>
-
-                <p>{error || "Order not found."}</p>
-
-                <button
-                    className="button button--primary orders-primary-btn"
-                    onClick={() =>
-                        setReloadKey((previous) => previous + 1)
-                    }
-                >
-                    Try again
-                </button>
-
-                <Link
-                    to="/orders"
-                    className="button orders-secondary-btn"
-                >
-                    Back to my orders
-                </Link>
-
-            </div>
+            <main>
+                <LoadError error={error} title="We couldn’t load your order details"
+                    onRetry={() => setReloadKey(value => value + 1)}>
+                    <Link to="/orders" className="button">Back to my orders</Link>
+                </LoadError>
+            </main>
         );
     }
 

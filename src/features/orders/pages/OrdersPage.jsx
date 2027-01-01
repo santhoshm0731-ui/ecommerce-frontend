@@ -5,6 +5,7 @@ import { useNavigate } from "react-router-dom";
 
 import { getOrders } from "../api/orderApi";
 import OrderCard from "../components/OrderCard";
+import LoadError from "../../../components/LoadError";
 
 import "../styles/Orders.css";
 
@@ -25,7 +26,7 @@ const OrdersPage = () => {
     const [selectedStatus, setSelectedStatus] = useState("ALL");
 
     const [loading, setLoading] = useState(true);
-    const [error, setError] = useState("");
+    const [error, setError] = useState(null);
     const [reloadKey, setReloadKey] = useState(0);
 
     useEffect(() => {
@@ -34,7 +35,7 @@ const OrdersPage = () => {
         const loadOrders = async () => {
             try {
                 setLoading(true);
-                setError("");
+                setError(null);
 
                 const data = await getOrders();
 
@@ -48,9 +49,9 @@ const OrdersPage = () => {
                     setOrders(orderList);
                 }
 
-            } catch {
+            } catch (err) {
                 if (active) {
-                    setError("Unable to load your orders.");
+                    setError(err);
                 }
 
             } finally {
@@ -90,22 +91,10 @@ const OrdersPage = () => {
 
     if (error) {
         return (
-            <div className="orders-message">
-
-                <h2>Unable to load orders</h2>
-
-                <p>{error}</p>
-
-                <button
-                    className="button button--primary orders-primary-btn"
-                    onClick={() =>
-                        setReloadKey((previous) => previous + 1)
-                    }
-                >
-                    Try again
-                </button>
-
-            </div>
+            <main>
+                <LoadError error={error} title="We couldn’t load your orders"
+                    onRetry={() => setReloadKey(value => value + 1)} />
+            </main>
         );
     }
 

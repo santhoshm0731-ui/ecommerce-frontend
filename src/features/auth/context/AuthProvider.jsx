@@ -12,6 +12,13 @@ function AuthProvider({ children }) {
     const [user, setUser] = useState(null);
     const [loading, setLoading] = useState(true);
     const [sessionError, setSessionError] = useState(null);
+    const [sessionAttempt, setSessionAttempt] = useState(0);
+
+    function retrySession() {
+        setLoading(true);
+        setSessionError(null);
+        setSessionAttempt(value => value + 1);
+    }
 
     const isAuthenticated = Boolean(user);
     useEffect(() => {
@@ -44,13 +51,14 @@ function AuthProvider({ children }) {
     return () => {
         ignore = true;
     };
-}, []);
+}, [sessionAttempt]);
 
     async function login(credentials) {
         await loginUser(credentials);
 
         const userData = await getCurrentUser();
 
+        setSessionError(null);
         setUser(userData);
 
         return userData;
@@ -74,6 +82,7 @@ function AuthProvider({ children }) {
     user,
     loading,
     sessionError,
+    retrySession,
     isAuthenticated,
     login,
     logout,

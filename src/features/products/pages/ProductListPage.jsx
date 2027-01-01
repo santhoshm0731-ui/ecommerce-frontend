@@ -8,6 +8,7 @@ import FilterSidebar from "../components/FilterSidebar";
 import ActiveFilters from "../components/ActiveFilters";
 import SortBar from "../components/SortBar";
 import SEO from "../../../components/SEO";
+import LoadError from "../../../components/LoadError";
 import "../styles/ProductListPage.css";
 
 const categoryNames = {
@@ -20,6 +21,7 @@ function ProductListPage() {
     const [products, setProducts] = useState([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
+    const [attempt, setAttempt] = useState(0);
     const [next, setNext] = useState(null);
     const [previous, setPrevious] = useState(null);
     const [searchParams, setSearchParams] = useSearchParams();
@@ -55,7 +57,7 @@ function ProductListPage() {
                 }
             } catch (err) {
                 if (!signal.aborted) {
-                    setError(err.message || "Unable to load products");
+                    setError(err);
                 }
             } finally {
                 if (!signal.aborted) {
@@ -67,7 +69,7 @@ function ProductListPage() {
         loadProducts();
 
         return () => controller.abort();
-    }, [page, search, filters]);
+    }, [page, search, filters, attempt]);
 
     function changePage(newPage) {
         const params = new URLSearchParams(searchParams);
@@ -88,7 +90,7 @@ function ProductListPage() {
                 <h1>{title}</h1>
             </header>
 
-            <SubcategoryBar />
+            <SubcategoryBar key={attempt} showError={!loading && !error} />
 
             <div className="product-layout">
                 <label className="button filter-toggle">
@@ -104,7 +106,11 @@ function ProductListPage() {
                     {loading ? (
                         <p className="product-list__status" role="status">Loading products...</p>
                     ) : error ? (
-                        <p className="product-list__status" role="alert">{error}</p>
+                        <LoadError
+                            error={error}
+                            title="We couldn’t load the products"
+                            onRetry={() => setAttempt(value => value + 1)}
+                        />
                     ) : (
                         <>
                             <div className="product-toolbar">
