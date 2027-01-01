@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { getSubcategories } from "../api/subcategoryApi";
+import StylePicker from "./StylePicker";
 
 const categories = [
     { id: null, name: "All" },
@@ -15,7 +16,9 @@ function SubcategoryBar() {
     const [searchParams, setSearchParams] = useSearchParams();
 
     const category = searchParams.get("category");
-    const selected = searchParams.get("subcategory_name");
+    const styleId = searchParams.get("subcategory");
+    const selected = searchParams.get("subcategory_name")
+        || subcategories.find(item => String(item.id) === styleId)?.name;
 
     useEffect(() => {
         let ignore = false;
@@ -50,6 +53,10 @@ function SubcategoryBar() {
                 .map(item => item.name)
         )
     ];
+    // Keep the chosen style in the first two shortcuts, even on small screens.
+    const shortcuts = selected && !filteredSubcategories.slice(0, 2).includes(selected)
+        ? [selected, ...filteredSubcategories.filter(name => name !== selected)]
+        : filteredSubcategories;
 
     function selectCategory(id) {
         const params = new URLSearchParams(searchParams);
@@ -100,26 +107,35 @@ function SubcategoryBar() {
 
             <div className="subcategory-filter" role="group" aria-label="Filter by subcategory">
                 <span className="product-filters__label">Style</span>
-                <button
-                    type="button"
-                    className={!selected ? "active" : ""}
-                    aria-pressed={!selected}
-                    onClick={() => selectSubcategory(null)}
-                >
-                    All styles
-                </button>
-
-                {filteredSubcategories.map(name => (
+                <div className="style-shortcuts">
                     <button
-                        key={name}
                         type="button"
-                        className={selected === name ? "active" : ""}
-                        aria-pressed={selected === name}
-                        onClick={() => selectSubcategory(name)}
+                        className={!selected ? "active" : ""}
+                        aria-pressed={!selected}
+                        onClick={() => selectSubcategory(null)}
                     >
-                        {name}
+                        All styles
                     </button>
-                ))}
+                    {shortcuts.slice(0, 5).map(name => (
+                        <button
+                            key={name}
+                            type="button"
+                            className={selected === name ? "active" : ""}
+                            aria-pressed={selected === name}
+                            onClick={() => selectSubcategory(name)}
+                        >
+                            {name}
+                        </button>
+                    ))}
+                </div>
+                {filteredSubcategories.length > 2 && (
+                    <StylePicker
+                        key={category}
+                        styles={filteredSubcategories}
+                        selected={selected}
+                        onSelect={selectSubcategory}
+                    />
+                )}
             </div>
 
             {error && <p className="subcategory-error" role="alert">{error}</p>}
