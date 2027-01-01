@@ -6,6 +6,7 @@ import { useNavigate, useLocation } from "react-router-dom";
 import { getProductById } from "../api/productApi";
 import { productImage } from "../productSearch";
 import ProductGallery from "../components/ProductGallery";
+import RelatedProducts from "../components/RelatedProducts";
 import VariantSelector from "../components/VariantSelector";
 import { useWishlist } from "../../wishlist/hooks/useWishlist";
 import { useCart } from "../../cart/hooks/useCart";
@@ -50,6 +51,7 @@ const wishlisted = product ? isWishlisted(product.id) : false;
 
     useEffect(() => {
         let ignore = false;
+        window.scrollTo(0, 0);
 
         async function loadProduct() {
             setLoading(true);
@@ -377,6 +379,7 @@ const productSchema = createProductSchema({
 
             </div>
 
+            <RelatedProducts product={product} />
         </main>
     );
 }

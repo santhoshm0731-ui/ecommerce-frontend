@@ -37,7 +37,7 @@ function AppRoutes() {
                 {/* Public routes */}
                 <Route path="/" element={<HomePage />} />
                 <Route path="/products" element={<ProductListPage />} />
-                <Route path="/products/:id" element={<ProductDetailPage />} />
+                <Route path="/products/:id" element={<ProductDetailPage key={pathname} />} />
                 <Route path="/login" element={<LoginPage />} />
                 <Route path="/register" element={<RegisterPage />} />
                 {policies.map(policy => (
