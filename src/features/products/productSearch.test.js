@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { matchesVariant, parseSearch, productImage, productPath } from "./productSearch.js";
+import { galleryImages, matchesVariant, parseSearch, productImage, productPath } from "./productSearch.js";
 
 const styles = ["Shirts", "T-Shirts", "Dresses", "Jeans"].map(name => ({
     name, is_active: true
@@ -49,4 +49,34 @@ test("thumbnails and detail links keep the matching shade", () => {
     const match = { ...product, matchingColor: "Sky Blue" };
     assert.equal(productImage(match), blue);
     assert.equal(productPath(match), "/products/15?color=Sky%20Blue");
+});
+
+test("the gallery groups angles by shade and puts the matching primary photo first", () => {
+    const product = {
+        variants: ["Blue", "Sky Blue", "Blue Grey"].map(color => ({ color })),
+        images: [
+            { id: 1, alt_text: " Blue " },
+            { id: 2, alt_text: "Sky Blue front view" },
+            { id: 3, alt_text: "BLUE - side view" },
+            { id: 4, alt_text: "Blue Grey back" },
+            { id: 5, alt_text: "Blue front", is_primary: true },
+            { id: 6, alt_text: "Sky-Blue back" }
+        ]
+    };
+    const ids = color => galleryImages(product, color).map(image => image.id);
+    assert.deepEqual(ids("Blue"), [5, 1, 3]);
+    assert.deepEqual(ids("sky blue"), [2, 6]);
+    assert.deepEqual(ids("Blue Grey"), [4]);
+    assert.equal(productImage(product, "Sky Blue").id, 2);
+    assert.equal(product.images[0].id, 1);
+});
+
+test("missing colors fall back to untagged photos without showing another variant", () => {
+    const red = { alt_text: "Red", is_primary: true };
+    const generic = { alt_text: "Front view" };
+    const product = { variants: [{ color: "Red" }, { color: "Green" }], images: [red, generic] };
+    assert.deepEqual(galleryImages(product, "Green"), [generic]);
+    assert.deepEqual(galleryImages({ ...product, images: [red] }, "Green"), []);
+    assert.deepEqual(galleryImages({ ...product, images: [] }, "Green"), []);
+    assert.deepEqual(galleryImages(product, ""), [red, generic]);
 });

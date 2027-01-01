@@ -4,7 +4,7 @@ import { Heart } from "lucide-react";
 import { useAuth } from "../../auth/hooks/useAuth";
 import { useNavigate, useLocation } from "react-router-dom";
 import { getProductById } from "../api/productApi";
-import { productImage } from "../productSearch";
+import { galleryImages } from "../productSearch";
 import ProductGallery from "../components/ProductGallery";
 import RelatedProducts from "../components/RelatedProducts";
 import VariantSelector from "../components/VariantSelector";
@@ -30,7 +30,6 @@ function ProductDetailPage() {
 
     const [selectedColor, setSelectedColor] = useState("");
     const [selectedSize, setSelectedSize] = useState("");
-    const [selectedImage, setSelectedImage] = useState(null);
     const {
     isWishlisted,
     toggleWishlist,
@@ -80,11 +79,8 @@ const wishlisted = product ? isWishlisted(product.id) : false;
 
                     const initialColor = firstVariant?.color || "";
 
-                    const initialImage = productImage(data, initialColor);
-
                     setSelectedColor(initialColor);
                     setSelectedSize("");
-                    setSelectedImage(initialImage);
                 }
             } catch (err) {
                 if (!ignore) {
@@ -169,8 +165,6 @@ const productSchema = createProductSchema({
     function handleColorChange(color) {
         setSelectedColor(color);
 
-        setSelectedImage(productImage(product, color));
-
         const availableVariant = variants.find(
             variant =>
                 variant.color === color &&
@@ -181,20 +175,6 @@ const productSchema = createProductSchema({
         if (!availableVariant) {
             setSelectedSize("");
         }
-    }
-
-    function handleImageChange(image) {
-        const matchingVariant = variants.find(
-            variant =>
-                normalizeColor(variant.color) ===
-                normalizeColor(image.alt_text)
-        );
-
-        if (matchingVariant) {
-            handleColorChange(matchingVariant.color);
-        }
-
-        setSelectedImage(image);
     }
 
     function requireAuth() {
@@ -282,11 +262,9 @@ const productSchema = createProductSchema({
             <div className="product-detail-layout">
 
                 <ProductGallery
-                    key={product.id}
-                    images={product.images}
+                    key={selectedColor}
+                    images={galleryImages(product, selectedColor)}
                     productName={product.name}
-                    selectedImage={selectedImage}
-                    onImageChange={handleImageChange}
                 />
 
                 <section className="product-detail-info">
@@ -396,9 +374,4 @@ const productSchema = createProductSchema({
         </main>
     );
 }
-function normalizeColor(color) {
-    return (color || "").trim().toLowerCase();
-}
-
-
 export default ProductDetailPage;

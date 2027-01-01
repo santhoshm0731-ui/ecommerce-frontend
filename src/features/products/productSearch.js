@@ -72,8 +72,34 @@ export function productPath(product) {
     return product.matchingColor ? `${path}?color=${encodeURIComponent(product.matchingColor)}` : path;
 }
 
+function colorKey(value) {
+    return (value ?? "").toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim();
+}
+
+export function galleryImages(product, color) {
+    const selected = colorKey(color);
+    let images = product.images;
+    if (selected) {
+        // Image descriptions start with the shade, e.g. "Sky Blue - back view".
+        // Prefer the longest name so "Blue Grey" doesn't end up under "Blue".
+        const colors = [...new Set([selected, ...(product.variants ?? []).map(v => colorKey(v.color))])]
+            .filter(Boolean)
+            .sort((a, b) => b.length - a.length);
+        const matches = [];
+        const untagged = [];
+        for (const image of images) {
+            const label = colorKey(image.alt_text);
+            const shade = colors.find(name => label === name || label.startsWith(name + " "));
+            if (shade === selected) matches.push(image);
+            else if (!shade) untagged.push(image);
+        }
+        images = matches.length ? matches : untagged;
+    }
+
+    const primary = images.find(image => image.is_primary);
+    return primary ? [primary, ...images.filter(image => image !== primary)] : images;
+}
+
 export function productImage(product, color = product.matchingColor) {
-    return (color && product.images.find(image => image.alt_text?.trim().toLowerCase() === color.toLowerCase()))
-        || product.images.find(image => image.is_primary)
-        || product.images[0];
+    return galleryImages(product, color)[0];
 }
